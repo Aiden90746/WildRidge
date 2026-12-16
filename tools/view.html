@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf-8><title>Model viewer</title><style>body{margin:0;background:#888}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script type=module>
+// Shows a raw model from 4 sides: view.html?f=animal-src/stag.glb
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search), r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); document.body.append(r.domElement);
+const W = innerWidth, H = innerHeight; r.setSize(W, H); r.setScissorTest(true);
+const s = new THREE.Scene(); s.background = new THREE.Color(0x9aa4ac); s.add(new THREE.HemisphereLight(0xffffff, 0x888888, 2.5)); const d = new THREE.DirectionalLight(0xffffff, 2); d.position.set(2, 3, 2); s.add(d); s.add(new THREE.AxesHelper(1.2));
+new GLTFLoader().load(q.get('f'), g => { s.add(g.scene); window.M = g.scene;
+  [[3, .3, 0], [0, .3, 3], [0, .3, -3], [2, 1, 2]].forEach((p, i) => { const c = new THREE.PerspectiveCamera(38, W / H, .1, 50); c.position.set(...p); c.lookAt(0, 0, 0); const x = (i % 2) * W / 2, y = (1 - (i >> 1)) * H / 2; r.setViewport(x, y, W / 2, H / 2); r.setScissor(x, y, W / 2, H / 2); r.render(s, c); }); window.ok = 1; });
+</script>

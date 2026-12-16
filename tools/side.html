@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf-8><title>Side view with grid</title><style>body{margin:0;background:#888}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script type=module>
+// Side view with a grid (z across, y up) to measure joints: side.html?f=animal-src/stag.glb
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search), r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); document.body.append(r.domElement); r.setSize(800, 800);
+const s = new THREE.Scene(); s.background = new THREE.Color(0xd0d8dc); s.add(new THREE.HemisphereLight(0xffffff, 0x888888, 3));
+new GLTFLoader().load(q.get('f'), g => { s.add(g.scene); g.scene.traverse(o => { if (o.isMesh) { o.material.transparent = true; o.material.opacity = .75; o.material.depthWrite = true; } });
+  const c = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 10); if (q.get('v') == 'f') c.position.z = 5; else c.position.x = 5; c.lookAt(0, 0, 0); r.render(s, c);
+  for (let i = -9; i < 10; i++) for (const h of [0, 1]) { const d = document.createElement('div'), p = 400 + i * 40, L = h ? -i : (q.get('v') == 'f' ? i : -i); d.style.cssText = `position:absolute;background:${i ? '#0004' : '#f00'};${h ? `left:0;width:800px;height:1px;top:${p}px` : `top:0;height:800px;width:1px;left:${p}px`};font:11px Arial;color:#00c`; d.textContent = (L / 10).toFixed(1); document.body.append(d); } });
+</script>
