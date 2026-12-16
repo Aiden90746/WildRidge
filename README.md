@@ -7,7 +7,7 @@ Realistic first-person hunting game in the browser. Three guns, three hunts, ani
 | | Computer | Phone |
 |---|---|---|
 | Walk, run | WASD, Shift | left stick, push right up to run |
-| Look | mouse (or arrow keys) | drag anywhere on the right |
+| Look | just move the mouse, no holding (near an edge it keeps turning), or arrow keys | drag anywhere on the right |
 | Shoot | left button or Space | bullet button (drag on it to keep aiming) |
 | Aim, scope | right button, or E | target button |
 | Change gun | 1 2 3, Q or wheel | tap a gun |
