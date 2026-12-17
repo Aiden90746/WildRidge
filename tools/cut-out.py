@@ -4,7 +4,7 @@ import subprocess, os, sys, struct
 here = os.path.dirname(os.path.abspath(__file__)); src = here + '/photo-src/'; out = here + '/../assets/'
 # name: (green plant?, width, height, cut this share off the bottom, darken the green)
 JOBS = {'tuft': (1, 512, 512, .065, 1), 'fern': (1, 512, 384, .04, .82), 'branch': (1, 512, 640, 0, .8), 'birch': (0, 512, 768, 0, 1), 'bough1': (1, 640, 832, 0, .85), 'bough2': (1, 640, 832, 0, .85), 'goose': (0, 768, 512, 0, 1),
-        'meadow1': (1, 1024, 384, 0, 1), 'meadow2': (1, 1024, 448, 0, 1), 'old1': (1, 384, 1024, .005, .95), 'old2': (1, 384, 1024, .005, .95), 'dead': (1, 384, 1024, .005, 1), 'bush': (1, 640, 448, 0, .9)}
+        'meadow1': (1, 1024, 384, 0, 1), 'meadow2': (1, 1024, 448, 0, 1), 'old1': (1, 384, 1024, .005, .95), 'old2': (1, 384, 1024, .005, .95), 'dead': (1, 384, 1024, .005, 1), 'flowers': (1, 1024, 448, 0, 1), 'litter': (1, 512, 512, 0, 1), 'bush': (1, 640, 448, 0, .9)}
 for name, (green, W, H, cut, dark) in JOBS.items():
     if sys.argv[1:] and name not in sys.argv[1:]: continue
     SX, SY = struct.unpack('>II', open(src + name + '.png', 'rb').read(24)[16:])

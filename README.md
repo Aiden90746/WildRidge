@@ -1,5 +1,5 @@
 # Wild Ridge
-Realistic first-person hunting game in the browser. Three guns, three hunts, animals with their own behaviour. Works on phone and computer.
+Realistic first-person hunting game in the browser. Three guns, three hunts and an endless one, animals with their own behaviour. Works on phone and computer.
 
 ## Play
 `python3 -m http.server 8466` in this folder, then open http://localhost:8466
@@ -20,20 +20,25 @@ Realistic first-person hunting game in the browser. Three guns, three hunts, ani
 - **Sniper:** 5 rounds, bolt action, 7x scope with distance. Very strong, very inaccurate without the scope.
 
 ## Hunts
-1. **Golden Valley:** 2 stags, 3 boars, 3 geese.
-2. **Misty Woods:** 3 boars, 6 wolves in packs.
-3. **First Snow:** 2 stags, 4 wolves, and the Black Alpha.
+1. **Golden Valley:** 4 stags, 6 boars, 6 geese (10 minutes).
+2. **Misty Woods:** 2 stags, 5 boars, 10 wolves in packs (10 minutes).
+3. **First Snow:** 4 stags, 4 geese, 8 wolves, and the Black Alpha (12 minutes).
+4. **Endless Wild:** open from the start, no clock, never ends. Every day has new weather (sunrise, fog, sunset, snow, full moon) and a bigger list. Wolves and boars get 2% faster a day (stops at 25%), the Black Alpha comes every 5th day, and a finished day gives one heart back. Stars for reaching day 3, 6 and 10. Change it with `DAY_KINDS`, `DAY_COUNT` and `DAY_FASTER`.
+
+In hunts 1 to 3, every finished goal gives one heart back.
 
 Finish a hunt to open the next. Does (no antlers) cost 100 points. Head and heart shots, distance and spare time give more. Animals hear running and shots; crouch to sneak. Stags run, boars charge, wolves circle and lunge, geese fly in a V. Kid friendly: no blood, animals just lie down.
 
 ## Change things
-Look for `TWEAK ME` near the top of the script in `index.html`: walking speed, hearts, aim help, how well animals hear, amount of grass, every gun and every hunt. Looks of the three places: `LOOKS`. Animals: `KIND`.
+Look for `TWEAK ME` near the top of the script in `index.html`: walking speed, hearts, aim help, how well animals hear, amount of grass, every gun and every hunt. Looks of the places: `LOOKS`. Animals: `KIND`.
 
 ## How it is made
 - One `index.html` with three.js (from jsDelivr, needs internet). No build step.
 - `assets/`: photo textures, plant cut-outs and animals. Made with AI picture and 3D tools on free promo credit; guns and hands are built by code; all sounds are made by code.
 - `tools/bake-animals.py` turns `tools/animal-src/*.glb` into animals with a moving skeleton. `tools/cut-out.py` removes the pink background from plant photos. `tools/tile.sh` makes a photo repeat without edges.
 - Speed: light and shadow are painted once per hunt; sharpness goes up and down by itself to stay near 60 fps. Advanced > Graphics can fix it.
+- Fur: close animals get real hair, drawn as thin layers (`furMat`, `shareHair`). The layers are a shared budget, so a whole wolf pack stays fast. Hair length per body part is set in `readModel`.
+- No freezes: `warmUp` draws everything once behind the loading screen, and animals are reused (`POOL`), never thrown away.
 - Address switches: `?fps` shows speed, `?q=high` or `?q=med` sets graphics. On localhost, `window.T` has test helpers.
 - Saves: only in the browser (`wr_...` in localStorage).
 
