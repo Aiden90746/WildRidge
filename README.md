@@ -25,9 +25,9 @@ Realistic first-person hunting game in the browser. Three guns, four hunts and a
 3. **First Snow:** 3 deer, 4 geese, 1 bear, 8 wolves, and the Black Alpha (12 minutes).
 
 - **Deep Jungle** (always open): 4 spotted deer, 3 buffalo, 2 crocodiles, 4 black panthers, and the Great Tiger (13 minutes). Parrots fly over; they are not a target.
-4. **Endless Wild:** open from the start, no clock, never ends. Every day has new weather (sunrise, fog, sunset, snow, full moon) and a bigger list. Wolves and boars get 2% faster a day (stops at 25%), the Black Alpha comes every 5th day, and a finished day gives one heart back. Stars for reaching day 3, 6 and 10. Change it with `DAY_KINDS`, `DAY_COUNT` and `DAY_FASTER`.
+4. **Endless Wild:** open from the start, no clock, never ends. Every day has new weather (sunrise, fog, sunset, snow, full moon, jungle) and a bigger list. Wolves and boars get 2% faster a day (stops at 25%), a boss (Black Alpha or Great Tiger) comes every 5th day, and a finished day gives one heart back. Stars for reaching day 3, 6 and 10. Change it with `DAY_KINDS`, `DAY_COUNT` and `DAY_FASTER`.
 
-In hunts 1 to 3, every finished goal gives one heart back.
+In every hunt except Endless Wild, a finished goal gives one heart back.
 
 Finish a hunt to open the next. Mother deer (no antlers) cost 100 points. Head and heart shots, distance and spare time give more. Animals hear running and shots; crouch to sneak. Deer run, foxes zigzag, boars charge, wolves circle and lunge, bears stand up before they charge (sometimes it is a bluff), a buffalo herd charges together, crocodiles float in the lake and rush out when you are close to the edge, panthers sneak low, geese fly in a V. Kid friendly: no blood, animals just lie down.
 
