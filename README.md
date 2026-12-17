@@ -1,5 +1,5 @@
 # Wild Ridge
-Realistic first-person hunting game in the browser. Three guns, three hunts and an endless one, animals with their own behaviour. Works on phone and computer.
+Realistic first-person hunting game in the browser. Three guns, four hunts and an endless one, animals with their own behaviour. Works on phone and computer.
 
 ## Play
 `python3 -m http.server 8466` in this folder, then open http://localhost:8466
@@ -20,14 +20,16 @@ Realistic first-person hunting game in the browser. Three guns, three hunts and 
 - **Sniper:** 5 rounds, bolt action, 7x scope with distance. Very strong, very inaccurate without the scope.
 
 ## Hunts
-1. **Golden Valley:** 4 stags, 6 boars, 6 geese (10 minutes).
-2. **Misty Woods:** 2 stags, 5 boars, 10 wolves in packs (10 minutes).
-3. **First Snow:** 4 stags, 4 geese, 8 wolves, and the Black Alpha (12 minutes).
+1. **Golden Valley:** 4 deer with antlers, 5 boars, 3 foxes, 5 geese (11 minutes).
+2. **Misty Woods:** 2 deer, 4 boars, 2 bears, 9 wolves in packs (11 minutes).
+3. **First Snow:** 3 deer, 4 geese, 1 bear, 8 wolves, and the Black Alpha (12 minutes).
+
+- **Deep Jungle** (always open): 4 spotted deer, 3 buffalo, 2 crocodiles, 4 black panthers, and the Great Tiger (13 minutes). Parrots fly over; they are not a target.
 4. **Endless Wild:** open from the start, no clock, never ends. Every day has new weather (sunrise, fog, sunset, snow, full moon) and a bigger list. Wolves and boars get 2% faster a day (stops at 25%), the Black Alpha comes every 5th day, and a finished day gives one heart back. Stars for reaching day 3, 6 and 10. Change it with `DAY_KINDS`, `DAY_COUNT` and `DAY_FASTER`.
 
 In hunts 1 to 3, every finished goal gives one heart back.
 
-Finish a hunt to open the next. Does (no antlers) cost 100 points. Head and heart shots, distance and spare time give more. Animals hear running and shots; crouch to sneak. Stags run, boars charge, wolves circle and lunge, geese fly in a V. Kid friendly: no blood, animals just lie down.
+Finish a hunt to open the next. Mother deer (no antlers) cost 100 points. Head and heart shots, distance and spare time give more. Animals hear running and shots; crouch to sneak. Deer run, foxes zigzag, boars charge, wolves circle and lunge, bears stand up before they charge (sometimes it is a bluff), a buffalo herd charges together, crocodiles float in the lake and rush out when you are close to the edge, panthers sneak low, geese fly in a V. Kid friendly: no blood, animals just lie down.
 
 ## Change things
 Look for `TWEAK ME` near the top of the script in `index.html`: walking speed, hearts, aim help, how well animals hear, amount of grass, every gun and every hunt. Looks of the places: `LOOKS`. Animals: `KIND`.
@@ -38,6 +40,9 @@ Look for `TWEAK ME` near the top of the script in `index.html`: walking speed, h
 - `tools/bake-animals.py` turns `tools/animal-src/*.glb` into animals with a moving skeleton. `tools/cut-out.py` removes the pink background from plant photos. `tools/tile.sh` makes a photo repeat without edges.
 - Speed: light and shadow are painted once per hunt; sharpness goes up and down by itself to stay near 60 fps. Advanced > Graphics can fix it.
 - Fur: close animals get real hair, drawn as thin layers (`furMat`, `shareHair`). The layers are a shared budget, so a whole wolf pack stays fast. Hair length per body part is set in `readModel`.
+- Coats: fox, bear, spotted deer, buffalo, crocodile, panther and tiger are painted by the shader (`PAINT`), all in one program so loading stays short.
+- The jungle uses the same hills with its own trees and plants (`WORLD`, `setWorld`, `LOOKS.jungle`).
+- Animal pictures in the hunt list: run `tools/save-icons.py`, then open the game on localhost with `?icons`.
 - No freezes: `warmUp` draws everything once behind the loading screen, and animals are reused (`POOL`), never thrown away.
 - Address switches: `?fps` shows speed, `?q=high` or `?q=med` sets graphics. On localhost, `window.T` has test helpers.
 - Saves: only in the browser (`wr_...` in localStorage).
