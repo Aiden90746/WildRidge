@@ -1,5 +1,5 @@
 # Wild Ridge
-Realistic first-person hunting game in the browser. Three guns, four hunts and an endless one, animals with their own behaviour. Works on phone and computer.
+Realistic first-person hunting game in the browser. Eleven guns, four hunts and an endless one, a friend who hunts with you, animals with their own behaviour. Works on phone and computer.
 
 ## Play
 `python3 -m http.server 8466` in this folder, then open http://localhost:8466
@@ -12,12 +12,21 @@ Realistic first-person hunting game in the browser. Three guns, four hunts and a
 | Aim, scope | right button, or E | target button |
 | Change gun | 1 2 3, Q or wheel | tap a gun |
 | Reload, crouch | R, C | round arrow, down arrows |
+| Lure, scent spray | G, T | apple button, spray button |
 | Pause | P or Esc | menu button |
 
 ## Guns
 - **Rifle:** 30 rounds, keeps firing while you hold, red dot sight.
 - **Pistol:** 12 rounds, one shot per press, quick reload, you walk faster, double points. Short range.
 - **Sniper:** 5 rounds, bolt action, 7x scope with distance. Very strong, very inaccurate without the scope.
+
+- **From the gun shop** (coins and level): shotgun, revolver, Scout sniper, Cowboy rifle, crossbow (almost silent), twin shotgun, Quick sniper, Thunder sniper. You carry three guns. Each gun has four upgrades and its own designs. Only game coins, never real money. Prices: `GUNS`, `DESIGNS`.
+
+## Collect, track, lure
+- Walk to an animal you hit (gold bag, gold square on the top bar) to get meat, XP and coins. Sell meat in the shop. The red line on the top bar is where you look.
+- Animals leave footprints. Walk near fresh ones and they glow; the orange arrow on the top bar shows the way (`layTrail`, `track`).
+- Wind: animals smell you better when the wind blows from you to them (`smell`). Scent spray hides you for 60 seconds. A lure (apples) brings plant eaters near for 90 seconds.
+- **Sam** walks with you, stops wolves and other hunters, and helps after your first shot. His animals give half points. Advanced > Friend Sam turns him off. Body and moves come from Grumblewood (`tools/hunter.py` paints his clothes).
 
 ## Hunts
 1. **Golden Valley:** 4 deer with antlers, 5 boars, 3 foxes, 5 geese (11 minutes).
@@ -48,4 +57,4 @@ Look for `TWEAK ME` near the top of the script in `index.html`: walking speed, h
 - Saves: only in the browser (`wr_...` in localStorage).
 
 ## Put it online
-`./deploy.sh` (not run yet; only after Aiden and Dad say yes). Undo: `./deploy.sh rollback`.
+`./deploy.sh` (also runs after every commit). Undo: `./deploy.sh rollback`.
