@@ -1,0 +1,21 @@
+# Wild Ridge room relay. Dad approved it 2026-12-26. Lives in /docker/wildridge; joins only the gamecenter network and opens no port.
+name: wildridge
+services:
+  api:
+    image: python:3.12-alpine
+    container_name: wildridge-api
+    restart: unless-stopped
+    user: "1000:1000"
+    working_dir: /app
+    command: python -u server.py 8765
+    environment: { HOST: 0.0.0.0, ONLINE: "1", PYTHONDONTWRITEBYTECODE: "1" }
+    volumes: ["/var/lib/wildridge:/app:ro"]
+    mem_limit: 128m
+    cpus: 0.5
+    labels: { traefik.enable: "false" }
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: { driver: json-file, options: { max-size: 5m, max-file: "2" } }
+    networks: [gamecenter]
+networks:
+  gamecenter: { external: true }

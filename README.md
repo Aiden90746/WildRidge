@@ -2,7 +2,7 @@
 Realistic first-person hunting game in the browser. Eleven guns, four hunts and an endless one, a friend who hunts with you, animals with their own behaviour. Works on phone and computer.
 
 ## Play
-`python3 -m http.server 8466` in this folder, then open http://localhost:8466
+`python3 server.py 8466` in this folder, then open http://localhost:8466
 
 | | Computer | Phone |
 |---|---|---|
@@ -27,6 +27,12 @@ Realistic first-person hunting game in the browser. Eleven guns, four hunts and 
 - Animals leave footprints. Walk near fresh ones and they glow; the orange arrow on the top bar shows the way (`layTrail`, `track`).
 - Wind: animals smell you better when the wind blows from you to them (`smell`). Scent spray hides you for 60 seconds. A lure (apples) brings plant eaters near for 90 seconds.
 - **Sam** walks with you, stops wolves and other hunters, and helps after your first shot. His animals give half points. Advanced > Friend Sam turns him off. Body and moves come from Grumblewood (`tools/hunter.py` paints his clothes).
+
+## Play together
+Menu > Play together. One player makes a room and gets 4 letters; up to 3 friends type them. Players are Red, Blue, Green and Yellow (no names, no chat). Points, goals, meat, XP and coins are shared. No hearts left means a 12 second rest, then you come back next to a friend. Sam stays home.
+- The leader's game runs the animals and sends them about 8 times a second; the others send their place, hits and bites (`PLAY TOGETHER` in `index.html`). If the leader leaves, the hunt ends.
+- `server.py` only passes messages on. Online it runs in its own small container `wildridge-api` (`server-compose.yml`); Dad approved it 2026-12-26.
+- Raise `NET_V` when the messages change, so old and new versions do not mix.
 
 ## Hunts
 1. **Golden Valley:** 4 deer with antlers, 5 boars, 3 foxes, 5 geese (11 minutes).
