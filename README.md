@@ -28,6 +28,14 @@ Realistic first-person hunting game in the browser. Eleven guns, four hunts and 
 - Wind: animals smell you better when the wind blows from you to them (`smell`). Scent spray hides you for 60 seconds. A lure (apples) brings plant eaters near for 90 seconds.
 - **Sam** walks with you, stops wolves and other hunters, and helps after your first shot. His animals give half points. Advanced > Friend Sam turns him off. Body and moves come from Grumblewood (`tools/hunter.py` paints his clothes).
 
+## Reasons to come back
+All in `index.html`, saved in the player's browser (`prof`). No server, no real money.
+- **Daily missions:** three a day plus two team missions (`MISSIONS`, `TEAM`, `missions`). All three open a chest (`CHEST`). A chest that was not opened is given the next day.
+- **Animal book:** count, biggest, longest shot and medals for each animal (`toBook`, `medalAt`).
+- **Legendary animals:** colour, size and prize are in `LEG`. The chance goes up after each hunt without one (`maybeLegend`). Blue footprints. Each gives a gun design that coins cannot buy.
+- **Surprises:** fog, a dark night with a wolf pack, or a race against another hunter (`startSur`). Rooms get fog and night, no race.
+- **End of a hunt:** what is almost reached (`paintAlmost`) and, in rooms, awards (`paintAwards`).
+
 ## Play together
 Menu > Play together. One player makes a room and gets 4 letters; up to 3 friends type them. Players are Red, Blue, Green and Yellow (no names, no chat). Points, goals, meat, XP and coins are shared. No hearts left means a 12 second rest, then you come back next to a friend. Sam stays home.
 - The leader's game runs the animals and sends them about 8 times a second; the others send their place, hits and bites (`PLAY TOGETHER` in `index.html`). If the leader leaves, the hunt ends.
