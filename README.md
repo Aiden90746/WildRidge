@@ -1,5 +1,5 @@
 # Wild Ridge
-Realistic first-person hunting game in the browser. Eleven guns, four hunts and an endless one, a friend who hunts with you, animals with their own behaviour. Works on phone and computer.
+Realistic first-person hunting game in the browser. Eleven guns, six hunts and an endless one, a friend, a dog and a horse, animals with their own behaviour. Works on phone and computer.
 
 ## Play
 `python3 server.py 8466` in this folder, then open http://localhost:8466
@@ -13,6 +13,7 @@ Realistic first-person hunting game in the browser. Eleven guns, four hunts and 
 | Change gun | 1 2 3, Q or wheel | tap a gun |
 | Reload, crouch | R, C | round arrow, down arrows |
 | Lure, scent spray | G, T | apple button, spray button |
+| Horse, camera | H, V | horse button, camera button |
 | Pause | P or Esc | menu button |
 
 ## Guns
@@ -27,6 +28,14 @@ Realistic first-person hunting game in the browser. Eleven guns, four hunts and 
 - Animals leave footprints. Walk near fresh ones and they glow; the orange arrow on the top bar shows the way (`layTrail`, `track`).
 - Wind: animals smell you better when the wind blows from you to them (`smell`). Scent spray hides you for 60 seconds. A lure (apples) brings plant eaters near for 90 seconds.
 - **Sam** walks with you, stops wolves and other hunters, and helps after your first shot. His animals give half points. Advanced > Friend Sam turns him off. Body and moves come from Grumblewood (`tools/hunter.py` paints his clothes).
+
+## Dog, horse, camera, cabin, rain
+- **Dog** (`Dog`): follows footprints, points at animals on your list, warns, and learns tricks by level (`TRICKS`, `DOG_XP`). Colour and name are chosen in the cabin. Only you see your own dog.
+- **Horse** (`Horse`, `useHorse`): call, get on, get off. Other players see you ride (flag 32).
+- **Camera** (`useCam`, `snap`): 1 to 3 stars for size and place in the picture. The best photo of each animal is kept in this browser only (`ph_...`). **Photo walk** (`calm`) has no guns, no clock, and nothing attacks.
+- **Cabin** (`makeHome`): photos, medals and legendary animals on the wall. Furniture prices are in `FURN`.
+- **Rain** (`startSur('rain')`): animals hear and see less, footprints wash away. A snow storm in snow places.
+- Monkeys, snakes and eagles are only for photos. New bodies are shaped in code from the models we had (`moreBodies`, `reshape`).
 
 ## Reasons to come back
 All in `index.html`, saved in the player's browser (`prof`). No server, no real money.
@@ -48,7 +57,9 @@ Menu > Play together. One player makes a room and gets 4 letters; up to 3 friend
 3. **First Snow:** 3 deer, 4 geese, 1 bear, 8 wolves, and the Black Alpha (12 minutes).
 
 - **Deep Jungle** (always open): 4 spotted deer, 3 buffalo, 2 crocodiles, 4 black panthers, and the Great Tiger (13 minutes). Parrots fly over; they are not a target.
-4. **Endless Wild:** open from the start, no clock, never ends. Every day has new weather (sunrise, fog, sunset, snow, full moon, jungle) and a bigger list. Wolves and boars get 2% faster a day (stops at 25%), a boss (Black Alpha or Great Tiger) comes every 5th day, and a finished day gives one heart back. Stars for reaching day 3, 6 and 10. Change it with `DAY_KINDS`, `DAY_COUNT` and `DAY_FASTER`.
+- **Red Canyon** (always open): 5 mountain goats, 4 hares, 5 wolves (12 minutes).
+- **Frozen Lake** (always open): 2 polar bears, 2 moose, 3 deer, 2 foxes (12 minutes).
+4. **Endless Wild:** open from the start, no clock, never ends. Every day has new weather (sunrise, fog, sunset, snow, full moon, jungle, desert, ice) and a bigger list. Wolves and boars get 2% faster a day (stops at 25%), a boss (Black Alpha or Great Tiger) comes every 5th day, and a finished day gives one heart back. Stars for reaching day 3, 6 and 10. Change it with `DAY_KINDS`, `DAY_COUNT` and `DAY_FASTER`.
 
 In every hunt except Endless Wild, a finished goal gives one heart back.
 
@@ -59,14 +70,14 @@ Look for `TWEAK ME` near the top of the script in `index.html`: walking speed, h
 
 ## How it is made
 - One `index.html` with three.js (from jsDelivr, needs internet). No build step.
-- `assets/`: photo textures, plant cut-outs and animals. Made with AI picture and 3D tools on free promo credit; guns and hands are built by code; all sounds are made by code.
+- `assets/`: photo textures, plant cut-outs and animals. Made with AI picture and 3D tools on free promo credit; `sand.jpg` and `planks.jpg` are free CC0 photos from Poly Haven; guns, hands and the cabin are built by code; all sounds are made by code.
 - `tools/bake-animals.py` turns `tools/animal-src/*.glb` into animals with a moving skeleton. `tools/cut-out.py` removes the pink background from plant photos. `tools/tile.sh` makes a photo repeat without edges.
 - Speed: light and shadow are painted once per hunt; sharpness goes up and down by itself to stay near 60 fps. Advanced > Graphics can fix it.
 - Fur: close animals get real hair, drawn as thin layers (`furMat`, `shareHair`). The layers are a shared budget, so a whole wolf pack stays fast. Hair length per body part is set in `readModel`.
-- Coats: fox, bear, spotted deer, buffalo, crocodile, panther and tiger are painted by the shader (`PAINT`), all in one program so loading stays short.
-- The jungle uses the same hills with its own trees and plants (`WORLD`, `setWorld`, `LOOKS.jungle`).
-- Animal pictures in the hunt list: run `tools/save-icons.py`, then open the game on localhost with `?icons`.
-- No freezes: `warmUp` draws everything once behind the loading screen, and animals are reused (`POOL`), never thrown away.
+- Coats: fox, bear, spotted deer, buffalo, crocodile, panther and tiger and the newer animals are painted by the shader (`PAINT`). Each coat has its own small program so loading stays short.
+- The jungle uses the same hills with its own trees and plants (`WORLD`, `setWorld`, `LOOKS.jungle`). The canyon and the frozen lake have their own hills (`LAND`).
+- Animal pictures in the hunt list: run `tools/save-icons.py`, open the game on localhost, wait for the menu, then run `T.portraits()` in the console.
+- No freezes: `warmUp` draws the chosen hunt's animals once behind the loading screen, `heatRest` makes the others ready in the menu, and animals are reused (`POOL`), never thrown away.
 - Address switches: `?fps` shows speed, `?q=high` or `?q=med` sets graphics. On localhost, `window.T` has test helpers.
 - Saves: only in the browser (`wr_...` in localStorage).
 
