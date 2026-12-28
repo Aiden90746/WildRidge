@@ -14,6 +14,7 @@ Realistic first-person hunting game in the browser. Eleven guns, six hunts and a
 | Reload, crouch | R, C | round arrow, down arrows |
 | Lure, scent spray | G, T | apple button, spray button |
 | Horse, camera | H, V | horse button, camera button |
+| Backpack with map | M, Tab or I | backpack button (lure, meat, spray, horse, camera and Ask Sam are inside) |
 | Pause | P or Esc | menu button |
 
 ## Guns
@@ -23,15 +24,20 @@ Realistic first-person hunting game in the browser. Eleven guns, six hunts and a
 ## Collect, track, lure
 - Walk to an animal you hit (gold bag, gold square on the top bar) and **skin it** (E, `startSkin`): the hide rolls off in 3.4 seconds, no blood. You get meat, XP and coins. Geese and hares are picked up at once, and the dog can fetch them. Sell meat in the shop. The red line on the top bar is where you look.
 - Skinning also gives meat to put down (B, `useMeat`). Wolves, panthers, bears and foxes come to it (`meatCalls`).
-- Animals leave footprints that stay 15 minutes. Walk near fresh ones and they glow; the orange arrow on the top bar shows the way (`layTrail`, `track`).
+- Animals leave footprints that stay 15 minutes. They are big, dark and drawn through the grass. Walk near fresh ones and they glow orange; the orange arrow on the top bar shows the way (`layTrail`, `track`).
 - Wind: animals smell you better when the wind blows from you to them (`smell`). Scent spray hides you for 60 seconds. A lure (apples) brings plant eaters near for 90 seconds.
 - The top bar shows N, E, S, W, Sam, the cabin, and only the animals you know about: you see them, follow them, or Sam told you (`known`).
-- **Sam** talks (`VOX`, `vox`; all lines are in `assets/voices.mp3`, made with vidIQ voices Chris and River). Y asks him what he sees; he says the animal and the direction. He walks with you, stops wolves and other hunters, and helps after your first shot. His animals give half points. Advanced > Friend Sam turns him off. Body and moves come from Grumblewood (`tools/hunter.py` paints his clothes).
+- **Sam** talks (`VOX`, `vox`; all lines are in `assets/voices.mp3`, made with vidIQ voices Chris and River). Y asks him what he sees; he says the animal, the meters and the direction (`whereIs`) and marks it on the screen and the map (`markIt`). He walks with you, stops wolves and other hunters, and helps after your first shot. His animals give half points. Advanced > Friend Sam turns him off. Body and moves come from Grumblewood (`tools/hunter.py` paints his clothes).
+
+## Friends, dogs, backpack, intro
+- **Friends and dogs** (`CREW`, `Mate`, `Hound`): Sam finds animals, Jake finds things, Tom skins, Ben gives hearts, Leo guards; Rex scares attackers, Dash holds an animal, Pip digs up coins. Hire and level up (3 levels) with game coins in the shop or the cabin. Three friends and one extra dog at a time. They stay home in rooms. Voices: `assets/voices2.mp3` (vidIQ).
+- **Backpack** (`SACK`, `openSack`, `paintMap`): map plus all items; on phones the item buttons live only here.
+- **Intro** (`INTRO`): six pictures with Sam's voice before the first hunt. Again with Advanced > How to play. Pictures `intro1-6.jpg` and `c-*.jpg` are screenshots from the game.
 
 ## Dog, horse, camera, cabin, rain
 - **Dog** (`Dog`): follows footprints, points at animals on your list, warns, and learns tricks by level (`TRICKS`, `DOG_XP`). Colour and name are chosen in the cabin. Only you see your own dog.
 - **Horse** (`Horse`, `useHorse`): call, get on, get off. Other players see you ride (flag 32).
-- **Camera** (`useCam`, `snap`): 1 to 3 stars for size and place in the picture. The best photo of each animal is kept in this browser only (`ph_...`). **Photo walk** (`calm`) has no guns, no clock, and nothing attacks.
+- **Camera** (`useCam`, `snap`): 1 to 3 stars for size and place in the picture. Aim: it zooms and follows the animal by itself, and the frame turns green at 3 stars. The best photo of each animal is kept in this browser only (`ph_...`). **Photo walk** (`calm`) has no guns, no clock, and nothing attacks.
 - **Cabin**: stands in every hunt near the start (`placeCabin`). Go in with E; the clock stops inside. In a room the door stays closed. Inside (`makeHome`): photos, medals and legendary animals on the wall. Furniture prices are in `FURN`.
 - **Rain** (`startSur('rain')`): animals hear and see less, footprints wash away. A snow storm in snow places.
 - Monkeys, snakes and eagles are only for photos. New bodies are shaped in code from the models we had (`moreBodies`, `reshape`).
