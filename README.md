@@ -17,23 +17,22 @@ Realistic first-person hunting game in the browser. Eleven guns, six hunts and a
 | Pause | P or Esc | menu button |
 
 ## Guns
-- **Rifle:** 30 rounds, keeps firing while you hold, red dot sight.
-- **Pistol:** 12 rounds, one shot per press, quick reload, you walk faster, double points. Short range.
-- **Sniper:** 5 rounds, bolt action, 7x scope with distance. Very strong, very inaccurate without the scope.
-
-- **From the gun shop** (coins and level): shotgun, revolver, Scout sniper, Cowboy rifle, crossbow (almost silent), twin shotgun, Quick sniper, Thunder sniper. You carry three guns. Each gun has four upgrades and its own designs. Only game coins, never real money. Prices: `GUNS`, `DESIGNS`.
+- You start with only the **handgun**: 12 rounds, one shot per press, quick reload, you walk faster, double points. Short range.
+- **From the gun shop** (coins and level, in this order): revolver, shotgun, Cowboy rifle, Scout sniper, sniper, crossbow (almost silent), twin shotgun, Quick sniper, Thunder sniper, and last the assault rifle (level 8). You carry up to three guns. Each gun has four upgrades and its own designs. Only game coins, never real money. Prices: `GUNS`, `DESIGNS`.
 
 ## Collect, track, lure
-- Walk to an animal you hit (gold bag, gold square on the top bar) to get meat, XP and coins. Sell meat in the shop. The red line on the top bar is where you look.
-- Animals leave footprints. Walk near fresh ones and they glow; the orange arrow on the top bar shows the way (`layTrail`, `track`).
+- Walk to an animal you hit (gold bag, gold square on the top bar) and **skin it** (E, `startSkin`): the hide rolls off in 3.4 seconds, no blood. You get meat, XP and coins. Geese and hares are picked up at once, and the dog can fetch them. Sell meat in the shop. The red line on the top bar is where you look.
+- Skinning also gives meat to put down (B, `useMeat`). Wolves, panthers, bears and foxes come to it (`meatCalls`).
+- Animals leave footprints that stay 15 minutes. Walk near fresh ones and they glow; the orange arrow on the top bar shows the way (`layTrail`, `track`).
 - Wind: animals smell you better when the wind blows from you to them (`smell`). Scent spray hides you for 60 seconds. A lure (apples) brings plant eaters near for 90 seconds.
-- **Sam** walks with you, stops wolves and other hunters, and helps after your first shot. His animals give half points. Advanced > Friend Sam turns him off. Body and moves come from Grumblewood (`tools/hunter.py` paints his clothes).
+- The top bar shows N, E, S, W, Sam, the cabin, and only the animals you know about: you see them, follow them, or Sam told you (`known`).
+- **Sam** talks (`VOX`, `vox`; all lines are in `assets/voices.mp3`, made with vidIQ voices Chris and River). Y asks him what he sees; he says the animal and the direction. He walks with you, stops wolves and other hunters, and helps after your first shot. His animals give half points. Advanced > Friend Sam turns him off. Body and moves come from Grumblewood (`tools/hunter.py` paints his clothes).
 
 ## Dog, horse, camera, cabin, rain
 - **Dog** (`Dog`): follows footprints, points at animals on your list, warns, and learns tricks by level (`TRICKS`, `DOG_XP`). Colour and name are chosen in the cabin. Only you see your own dog.
 - **Horse** (`Horse`, `useHorse`): call, get on, get off. Other players see you ride (flag 32).
 - **Camera** (`useCam`, `snap`): 1 to 3 stars for size and place in the picture. The best photo of each animal is kept in this browser only (`ph_...`). **Photo walk** (`calm`) has no guns, no clock, and nothing attacks.
-- **Cabin** (`makeHome`): photos, medals and legendary animals on the wall. Furniture prices are in `FURN`.
+- **Cabin**: stands in every hunt near the start (`placeCabin`). Go in with E; the clock stops inside. In a room the door stays closed. Inside (`makeHome`): photos, medals and legendary animals on the wall. Furniture prices are in `FURN`.
 - **Rain** (`startSur('rain')`): animals hear and see less, footprints wash away. A snow storm in snow places.
 - Monkeys, snakes and eagles are only for photos. New bodies are shaped in code from the models we had (`moreBodies`, `reshape`).
 
@@ -70,7 +69,7 @@ Look for `TWEAK ME` near the top of the script in `index.html`: walking speed, h
 
 ## How it is made
 - One `index.html` with three.js (from jsDelivr, needs internet). No build step.
-- `assets/`: photo textures, plant cut-outs and animals. Made with AI picture and 3D tools on free promo credit; `sand.jpg` and `planks.jpg` are free CC0 photos from Poly Haven; guns, hands and the cabin are built by code; all sounds are made by code.
+- `assets/`: photo textures, plant cut-outs and animals. Made with AI picture and 3D tools on free promo credit; `sand.jpg` and `planks.jpg` are free CC0 photos from Poly Haven; guns, hands, the horse (`tools/bake-horse.html`) and the cabin are built by code; all sounds except the voices are made by code.
 - `tools/bake-animals.py` turns `tools/animal-src/*.glb` into animals with a moving skeleton. `tools/cut-out.py` removes the pink background from plant photos. `tools/tile.sh` makes a photo repeat without edges.
 - Speed: light and shadow are painted once per hunt; sharpness goes up and down by itself to stay near 60 fps. Advanced > Graphics can fix it.
 - Fur: close animals get real hair, drawn as thin layers (`furMat`, `shareHair`). The layers are a shared budget, so a whole wolf pack stays fast. Hair length per body part is set in `readModel`.

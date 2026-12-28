@@ -1,0 +1,56 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Horse</title><style>body{margin:0;background:#b9c3cc}canvas{display:block}</style>
+<!-- Shapes the horse from round forms, gives it the same bones as the other animals, and makes assets/horse.bin (the file format of bake-animals.py).
+     Open it on localhost. ?view=side|front|top|q  ?post=URL sends the file, otherwise call save() in the console. -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const lerp = (a, b, t) => a + (b - a) * t, Q = new URLSearchParams(location.search), FLOOR = -.95;
+// Each chain is one smooth form: points of [y, z, r, how wide (1 = round), x]. k = how softly it melts into the others
+const C = [], S = (y, z, r, w = 1, x = 0) => ({ y, z, r, w, x }), chain = (k, ...p) => C.push([k, p]);
+// body
+chain(.034, S(-.015, .34, .215, .74), S(-.035, .16, .248, .80), S(-.020, -.06, .240, .88), S(.020, -.28, .208, .92), S(.055, -.44, .186, .92), S(.060, -.52, .165, .88));
+chain(.030, S(.120, .34, .100, .42), S(.170, .20, .098, .36), S(.120, .05, .100, .50), S(.095, -.12, .110, .62), S(.120, -.32, .115, .72), S(.115, -.46, .110, .75), S(.060, -.58, .085, .66));
+// neck and head
+chain(.034, S(.050, .41, .182, .62), S(.225, .520, .165, .54), S(.420, .635, .132, .52), S(.590, .735, .100, .58));
+chain(.026, S(.250, .390, .070, .44), S(.440, .545, .062, .42), S(.610, .670, .054, .46), S(.690, .755, .048, .60));
+chain(.018, S(.655, .800, .072, .80), S(.590, .880, .070, .86), S(.480, .985, .053, .84), S(.395, 1.070, .049, .92), S(.352, 1.108, .049, 1.02));
+chain(.020, S(.545, .815, .108, .50), S(.500, .875, .082, .50), S(.410, .985, .040, .80), S(.345, 1.065, .030, 1.0), S(.322, 1.088, .026, 1.1));
+chain(.012, S(.628, .865, .024, 1, .056), S(.604, .905, .018, 1, .050));   // bone over the eye
+chain(.008, S(.385, 1.118, .018, 1, .031), S(.362, 1.130, .015, 1, .027)); // nostril
+chain(.012, S(.552, .920, .010, 1, .048), S(.470, .990, .006, 1, .036));   // cheek bone
+// front leg
+chain(.034, S(.150, .235, .095, .50, .080), S(.030, .360, .112, .68, .105), S(-.080, .420, .096, .80, .095));
+chain(.022, S(-.050, .390, .095, .74, .108), S(-.200, .285, .092, .66, .112), S(-.340, .300, .062, .82, .108), S(-.470, .310, .044, .92, .104), S(-.525, .312, .047, .92, .104), S(-.575, .304, .035, .92, .103), S(-.740, .298, .031, .92, .103), S(-.790, .298, .038, .95, .103), S(-.850, .322, .032, 1, .103));
+chain(.010, S(-.860, .330, .040, 1.05, .103), S(-.955, .370, .062, 1.05, .103));
+chain(.012, S(-.590, .276, .016, 1, .103), S(-.760, .272, .017, 1, .103));  // tendon
+// hind leg
+chain(.036, S(.060, -.420, .150, .66, .075), S(-.060, -.440, .150, .60, .098), S(-.185, -.400, .108, .60, .112));
+chain(.032, S(.020, -.575, .108, .74, .080), S(-.150, -.580, .092, .70, .104), S(-.290, -.540, .050, .72, .110));
+chain(.024, S(-.150, -.410, .108, .60, .114), S(-.290, -.480, .074, .72, .112), S(-.420, -.575, .046, .80, .108), S(-.480, -.605, .046, .84, .107), S(-.560, -.602, .035, .90, .106), S(-.740, -.590, .032, .90, .105), S(-.790, -.586, .039, .95, .105), S(-.850, -.560, .032, 1, .105));
+chain(.014, S(-.330, -.585, .015, 1, .110), S(-.440, -.655, .021, 1, .107), S(-.520, -.640, .020, 1, .107), S(-.760, -.614, .015, 1, .105));   // hock and tendon
+chain(.010, S(-.860, -.552, .039, 1.05, .105), S(-.955, -.514, .060, 1.05, .105));
+const smin = (a, b, k) => { const h = Math.max(0, k * 2 - Math.abs(a - b)) / (k * 2); return Math.min(a, b) - h * h * k * .5; };
+const P0 = []; for (const [k, p] of C) for (const s of p.some(q => q.x) ? [1, -1] : [1]) P0.push({ k, l: p.slice(1).map((b, i) => { const a = p[i], A = [a.x * s, a.y, a.z], D = [b.x * s - A[0], b.y - a.y, b.z - a.z]; return { A, D, i: 1 / (D[0] ** 2 + D[1] ** 2 + D[2] ** 2 + 1e-9), a, b }; }) });
+const F = (x, y, z) => { let m = 9; for (const c of P0) { let e = 9; for (const p of c.l) { const px = x - p.A[0], py = y - p.A[1], pz = z - p.A[2], t = Math.min(1, Math.max(0, (px * p.D[0] + py * p.D[1] + pz * p.D[2]) * p.i)), w = lerp(p.a.w, p.b.w, t); e = smin(e, (Math.hypot((px - p.D[0] * t) / w, py - p.D[1] * t, pz - p.D[2] * t) - lerp(p.a.r, p.b.r, t)) * Math.min(1, w * 1.2), .012); } m = smin(m, e, c.k); } return Math.max(m, FLOOR - y); };
+// surface nets
+const cell = +(Q.get('cell') || .0125), lo = [-.30, FLOOR - .02, -.74], n = [.60, 1.78, 1.98].map(v => Math.ceil(v / cell) + 1), G = new Float32Array(n[0] * n[1] * n[2]), at = (x, y, z) => x + n[0] * (y + n[1] * z);
+for (let z = 0, i = 0; z < n[2]; z++) for (let y = 0; y < n[1]; y++) for (let x = 0; x < n[0]; x++, i++) G[i] = F(lo[0] + x * cell, lo[1] + y * cell, lo[2] + z * cell);
+const P = [], N = [], I = [], id = new Int32Array(G.length).fill(-1), E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+for (let z = 0; z < n[2] - 1; z++) for (let y = 0; y < n[1] - 1; y++) for (let x = 0; x < n[0] - 1; x++) { let a = 0, b = 0, c = 0, m = 0; for (const [p, q] of E) { const u = G[at(x + (p & 1), y + (p >> 1 & 1), z + (p >> 2))], v = G[at(x + (q & 1), y + (q >> 1 & 1), z + (q >> 2))]; if ((u < 0) !== (v < 0)) { const t = u / (u - v); a += lerp(p & 1, q & 1, t); b += lerp(p >> 1 & 1, q >> 1 & 1, t); c += lerp(p >> 2, q >> 2, t); m++; } } if (!m) continue; const X = lo[0] + (x + a / m) * cell, Y = lo[1] + (y + b / m) * cell, Z = lo[2] + (z + c / m) * cell, h = .003, g = [F(X + h, Y, Z) - F(X - h, Y, Z), F(X, Y + h, Z) - F(X, Y - h, Z), F(X, Y, Z + h) - F(X, Y, Z - h)], l = Math.hypot(...g) || 1; id[at(x, y, z)] = P.length / 3; P.push(X, Y, Z); N.push(...g.map(v => v / l)); }
+const quad = (a, b, c, d, f) => { if (Math.min(a, b, c, d) < 0) return; f ? I.push(a, b, c, a, c, d) : I.push(a, c, b, a, d, c); };
+for (let z = 1; z < n[2] - 1; z++) for (let y = 1; y < n[1] - 1; y++) for (let x = 1; x < n[0] - 1; x++) { const s = G[at(x, y, z)] < 0; if (s !== G[at(x + 1, y, z)] < 0) quad(id[at(x, y - 1, z - 1)], id[at(x, y, z - 1)], id[at(x, y, z)], id[at(x, y - 1, z)], s); if (s !== G[at(x, y + 1, z)] < 0) quad(id[at(x - 1, y, z - 1)], id[at(x - 1, y, z)], id[at(x, y, z)], id[at(x, y, z - 1)], s); if (s !== G[at(x, y, z + 1)] < 0) quad(id[at(x - 1, y - 1, z)], id[at(x, y - 1, z)], id[at(x, y, z)], id[at(x - 1, y, z)], s); }
+// bones, the same order as bake-animals.py: pelvis, middle, neck, neck, head, tail, tail, then four legs
+const spine = [[.12, -.42], [.12, .28]], neck = [[.12, .38], [.40, .60], [.640, .765], [.36, 1.10]], tail = [[.13, -.60], [-.10, -.67], [-.55, -.68]], leg = { f: [[.02, .35], [-.21, .285], [-.525, .310], [-.80, .300], [-.93, .38]], h: [[.06, -.43], [-.20, -.375], [-.465, -.605], [-.80, -.585], [-.93, -.51]] }, lx = .104, mid = [.10, -.08], R = { body: .27, neck: .18, head: .16, tail: .03, leg: [.15, .10, .06, .06] };
+const v = (q, x = 0) => [x, q[0], q[1]], bones = [[0, v(spine[0]), v(mid), R.body, 0], [1, v(mid), v(spine[1]), R.body, 0], [2, v(neck[0]), v(neck[1]), R.neck, 0], [3, v(neck[1]), v(neck[2]), R.neck, 0], [4, v(neck[2]), v(neck[3]), R.head, 0]], joints = [v(spine[0]), v(mid), v(neck[0]), v(neck[1]), v(neck[2]), v(tail[0]), v(tail[1])]; let b = 7;
+for (const [l, s] of [['f', 1], ['f', -1], ['h', 1], ['h', -1]]) for (let k = 0; k < 4; k++) { const q = leg[l], x = lx * s; bones.push([b++, v(q[k], x * (k ? 1 : .8)), v(q[k + 1], x), R.leg[k], s]); joints.push(v(q[k], x)); }
+const seg = (p, a, c) => { const d = c.map((q, i) => q - a[i]), t = Math.min(1, Math.max(0, d.reduce((s, q, i) => s + q * (p[i] - a[i]), 0) / d.reduce((s, q) => s + q * q, 1e-9))); return Math.hypot(...p.map((q, i) => q - a[i] - d[i] * t)); };
+const nv = P.length / 3, SI = new Uint8Array(nv * 4), SW = new Uint8Array(nv * 4); for (let i = 0; i < nv; i++) { const p = P.slice(i * 3, i * 3 + 3), w = []; for (const [bi, a, c, r, s] of bones) { if (s && p[0] * s < -.01 || bi < 2 && p[1] < -.30) continue; if (bi > 14 && p[2] > -.1 || bi > 6 && bi < 15 && p[2] < 0) continue; w.push([1 / (seg(p, a, c) / r + .02) ** 5, bi]); } w.sort((a, c) => c[0] - a[0]); w.length = Math.min(4, w.length); const t = w.reduce((s, q) => s + q[0], 0), q = w.map(o => Math.round(255 * o[0] / t)); q[0] += 255 - q.reduce((s, o) => s + o, 0); w.forEach((o, j) => { SI[i * 4 + j] = o[1]; SW[i * 4 + j] = q[j]; }); }
+const light = c => { const m = new Map(), f = new Uint32Array(nv), o = [], seen = new Set(); for (let i = 0; i < nv; i++) { const k = [0, 1, 2].map(e => Math.round(P[i * 3 + e] / (P[i * 3 + 1] < -.3 ? c * .7 : c))).join(); if (!m.has(k)) m.set(k, i); f[i] = m.get(k); } for (let t = 0; t < I.length; t += 3) { const a = f[I[t]], q = f[I[t + 1]], d = f[I[t + 2]], k = [a, q, d].sort().join(); if (a !== q && q !== d && a !== d && !seen.has(k)) { seen.add(k); o.push(a, q, d); } } return o; };
+const L1 = light(.032), L2 = light(.062); console.log('horse', nv, I.length / 3, L1.length / 3, L2.length / 3);
+const file = () => { const parts = [new Uint32Array([nv, I.length, L1.length, L2.length, joints.length, 0]), new Float32Array([...joints.flat(), ...['f', 'f', 'h', 'h'].flatMap(l => leg[l][4]), lx, lx, FLOOR, 0]), new Int16Array([...P.map(x => Math.round(x * 25000)), ...(nv * 3 % 2 ? [0] : [])]), new Int8Array(Array.from({ length: nv }, (_, i) => [...N.slice(i * 3, i * 3 + 3).map(x => Math.round(x * 127)), 0]).flat()), new Uint16Array(nv * 2), SI, SW, new Uint16Array([...I, ...L1, ...L2])]; return new Blob(parts); };
+window.save = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(file()); a.download = 'horse.bin'; a.click(); };
+window.post = u => fetch(u, { method: 'POST', mode: 'no-cors', body: file() });
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(1100, 850); document.body.append(r.domElement); const s = new THREE.Scene(), g = new THREE.BufferGeometry(); s.background = new THREE.Color(0xb9c3cc); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(Q.get('lod') === '1' ? L1 : Q.get('lod') === '2' ? L2 : I);
+s.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x9a5a34, roughness: .7 })), new THREE.HemisphereLight(0xffffff, 0x665544, 1.6)); const d = new THREE.DirectionalLight(0xffffff, 2.6); d.position.set(2, 3, 2); s.add(d); const cam = new THREE.PerspectiveCamera(24, 1100 / 850, .1, 50);
+window.shot = view => { cam.position.set(...{ side: [5, .1, .16], front: [0, .2, 5.2], q: [3.2, 1.0, 3.6], back: [2.8, .9, -3.9], head: [1.6, .7, 2.1] }[view]); cam.lookAt(0, view === 'head' ? .45 : -.05, view === 'head' ? .8 : .16); r.render(s, cam); return r.domElement.toDataURL('image/jpeg', .85); }; window.shot(Q.get('view') || 'side'); window.DONE = 1;
+</script>
