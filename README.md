@@ -44,9 +44,16 @@ Chosen before each hunt and in a room (each player picks their own; the leader's
 - **Dog** (`Dog`): follows footprints, points at animals on your list, warns, and learns tricks by level (`TRICKS`, `DOG_XP`). Colour and name are chosen in the cabin. Only you see your own dog.
 - **Horse** (`Horse`, `useHorse`): call, get on, get off. Other players see you ride (flag 32).
 - **Camera** (`useCam`, `snap`): 1 to 3 stars for size and place in the picture. Aim: it zooms and follows the animal by itself, and the frame turns green at 3 stars. The best photo of each animal is kept in this browser only (`ph_...`). **Photo walk** (`calm`) has no guns, no clock, and nothing attacks.
-- **Cabin**: stands in every hunt near the start (`placeCabin`). Go in with E; the clock stops inside. In a room the door stays closed. Inside (`makeHome`): photos, medals and legendary animals on the wall. Furniture prices are in `FURN`.
+- **Cabin**: stands in every hunt near the start (`placeCabin`). Go in with E; the clock stops inside. In a room the door stays closed. Inside (`makeHome`): animal heads on the wall (`HEAD_AT`, `makeHead`, `paintHeads`), each with "Highest recorded" weight and height, the rarest colour you got, and medals. Two boards show the biggest and the rarest fish. Furniture prices are in `FURN`.
 - **Rain** (`startSur('rain')`): animals hear and see less, footprints wash away. A snow storm in snow places.
 - Monkeys, snakes and eagles are only for photos. New bodies are shaped in code from the models we had (`moreBodies`, `reshape`).
+
+## Rare colours, measuring, fishing, camp, weekly challenge
+- **Rare colours** (`RARE`, `RARITY`, `rollRare`, `coatOf`): about 18 in 100 animals. Uncommon: Shadow, Patchy, Copper. Rare: Albino, Silver. Epic: Ice blue, Ruby. Legendary: Golden. Mythic: Rainbow, Galaxy. Rarer pays more (1.5 to 10 times). Geese have no rare colours.
+- **Measure** (`startMeasure`, `CM`, `KG`): E at an animal you hit measures it first, then E skins it. Records go in the book and the cabin.
+- **Fishing** (`FISH`, `startFish`, `fishGun`): E at the lake, or on the ice. Wait for the bite, then hold to pull and let go when the line turns red. 33 kinds; each place has its own.
+- **Camp** (`startCamp`, `campDo`): in the backpack, solo hunts only. Cook meat for hearts or faster running, hear Sam's stories, sleep to go back. The hunt clock stops.
+- **Weekly challenge** (`WEEKS`, `WEEK`): 8 hunts with special rules, a new one each week from the player's clock. The first win each week gives 300 coins and a gun design.
 
 ## Reasons to come back
 All in `index.html`, saved in the player's browser (`prof`). No server, no real money.
