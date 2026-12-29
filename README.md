@@ -55,6 +55,13 @@ Chosen before each hunt and in a room (each player picks their own; the leader's
 - **Camp** (`startCamp`, `campDo`): in the backpack, solo hunts only. Cook meat for hearts or faster running, hear Sam's stories, sleep to go back. The hunt clock stops.
 - **Weekly challenge** (`WEEKS`, `WEEK`): 8 hunts with special rules, a new one each week from the player's clock. The first win each week gives 300 coins and a gun design.
 
+## Bosses, berries, crafting, bear traps
+- Every hunt except the weekly one ends with a boss (`BOSS`, `KIND` with `boss: true`): Golden Valley Iron Tusk (giant boar, Rare, fire trail), Misty Woods Bigfoot (Mythic, falling rocks), First Snow Black Alpha (Epic, jumps through shadows), Deep Jungle Great Tiger (Epic, lightning), Red Canyon Werewolf (Legendary, night falls, its howl heals it until you hit it 4 times), Frozen Lake Ice King (Legendary, ice spikes).
+- They have 3600 to 7000 health (times 0.7 on Easy, 1.3 on Hard, more with friends), one shot takes 9% at most, and they never run away (`Animal.boss`, `Animal.power`). A coloured circle shows where magic will hit (`zone`, `updateZones`); each player checks only their own hits. The bar over the head is `updateBossBar`.
+- E takes the trophy (`trophy`): book page, cabin head, measuring card. In a room everybody gets it.
+- Berries and scrap lie near you (`FINDS`, `updateFinds`). Backpack > Craft (`RECIPES`): medic kit (K, 2 hearts), bear trap (X), four lures that call different animals (`LURES`; golden berries call a rare colour).
+- E puts meat on a bear trap. Meat on a trap calls the boss early. A trap holds a boss 6 seconds (shots do 50% more), other animals 14 seconds (`updateTraps`).
+
 ## Reasons to come back
 All in `index.html`, saved in the player's browser (`prof`). No server, no real money.
 - **Daily missions:** three a day plus two team missions (`MISSIONS`, `TEAM`, `missions`). All three open a chest (`CHEST`). A chest that was not opened is given the next day.
@@ -70,14 +77,14 @@ Menu > Play together. One player makes a room and gets 4 letters; up to 3 friend
 - Raise `NET_V` when the messages change, so old and new versions do not mix.
 
 ## Hunts
-1. **Golden Valley:** 4 deer with antlers, 5 boars, 3 foxes, 5 geese (11 minutes).
-2. **Misty Woods:** 2 deer, 4 boars, 2 bears, 9 wolves in packs (11 minutes).
-3. **First Snow:** 3 deer, 4 geese, 1 bear, 8 wolves, and the Black Alpha (12 minutes).
+1. **Golden Valley:** 4 deer with antlers, 5 boars, 3 foxes, 5 geese, Iron Tusk (16 minutes).
+2. **Misty Woods:** 2 deer, 4 boars, 2 bears, 9 wolves in packs, Bigfoot (16 minutes).
+3. **First Snow:** 3 deer, 4 geese, 1 bear, 8 wolves, and the Black Alpha (16 minutes).
 
 - **Deep Jungle** (always open): 4 spotted deer, 3 buffalo, 2 crocodiles, 4 black panthers, and the Great Tiger (13 minutes). Parrots fly over; they are not a target.
-- **Red Canyon** (always open): 5 mountain goats, 4 hares, 5 wolves (12 minutes).
-- **Frozen Lake** (always open): 2 polar bears, 2 moose, 3 deer, 2 foxes (12 minutes).
-4. **Endless Wild:** open from the start, no clock, never ends. Every day has new weather (sunrise, fog, sunset, snow, full moon, jungle, desert, ice) and a bigger list. Wolves and boars get 2% faster a day (stops at 25%), a boss (Black Alpha or Great Tiger) comes every 5th day, and a finished day gives one heart back. Stars for reaching day 3, 6 and 10. Change it with `DAY_KINDS`, `DAY_COUNT` and `DAY_FASTER`.
+- **Red Canyon** (always open): 5 mountain goats, 4 hares, 5 wolves, the Werewolf (17 minutes).
+- **Frozen Lake** (always open): 2 polar bears, 2 moose, 3 deer, 2 foxes, the Ice King (17 minutes).
+4. **Endless Wild:** open from the start, no clock, never ends. Every day has new weather (sunrise, fog, sunset, snow, full moon, jungle, desert, ice) and a bigger list. Wolves and boars get 2% faster a day (stops at 25%), a boss (`DAY_BOSS`, all six in turn) comes every 5th day, and a finished day gives one heart back. Stars for reaching day 3, 6 and 10. Change it with `DAY_KINDS`, `DAY_COUNT` and `DAY_FASTER`.
 
 In every hunt except Endless Wild, a finished goal gives one heart back.
 
