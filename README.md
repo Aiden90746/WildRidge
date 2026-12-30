@@ -22,7 +22,7 @@ Realistic first-person hunting game in the browser. Eleven guns, six hunts and a
 Chosen before each hunt and in a room (each player picks their own; the leader's choice sets how well animals notice you). Numbers are in `MODES`.
 - **Easy:** all animals are on the map, compass and screen. Attacks take 0.6x, animals notice you less.
 - **Medium:** friends and dogs mark animals.
-- **Hard:** no footprints, no dogs, and no animals on the map, compass or screen. You find them with your eyes and ears. Attacks take 1.5x, double coins from animals. Sam only says the direction.
+- **Hard:** you are alone. No friends, no dogs, no footprints, and no animals on the map, compass or screen. You find them with your eyes and ears. Attacks take 1.5x, double coins from animals.
 
 ## Guns
 - You start with only the **handgun**: 12 rounds, one shot per press, quick reload, you walk faster, double points. Short range.
@@ -45,7 +45,9 @@ Chosen before each hunt and in a room (each player picks their own; the leader's
 - **Dog** (`Dog`): follows footprints, points at animals on your list, warns, and learns tricks by level (`TRICKS`, `DOG_XP`). Colour and name are chosen in the cabin. Only you see your own dog.
 - **Horse** (`Horse`, `useHorse`): call, get on, get off. Other players see you ride (flag 32).
 - **Camera** (`useCam`, `snap`): 1 to 3 stars for size and place in the picture. Aim: it zooms and follows the animal by itself, and the frame turns green at 3 stars. The best photo of each animal is kept in this browser only (`ph_...`). **Photo walk** (`calm`) has no guns, no clock, and nothing attacks.
-- **Cabin**: stands in every hunt near the start (`placeCabin`). The door and window are open: walk in and out, no loading, also in a room. The room (`homeS`) is its own scene drawn at the same place (`homeOn`, `cabWalk`, `cabRay`, `footAt`). You are safe inside, but shots at a boss from there are weak. E opens the menu for furniture, dog and friends. Inside (`makeHome`): animal heads on the wall (`HEAD_AT`, `makeHead`, `paintHeads`), each with "Highest recorded" weight and height, the rarest colour you got, and medals. Two boards show the biggest and the rarest fish. Furniture prices are in `FURN`.
+- **Cabin**: stands in every hunt near the start (`placeCabin`). The door and window are open: walk in and out, no loading, also in a room. The room (`homeS`) is its own scene drawn at the same place (`homeOn`, `cabWalk`, `cabRay`, `footAt`). You are safe inside, but shots at a boss from there are weak. E opens the menu for furniture, dog and friends. Inside (`makeHome`): animal heads on the wall (`HEAD_AT`, `makeHead`, `paintHeads`), each with "Highest recorded" weight and height, the rarest colour you got, and medals. Two boards show the biggest and the rarest fish. Furniture prices are in `FURN`. The size is in `CW`, `CD`, `WH`; things you bump into are in `WALLS` and `HOME.rect`.
+- **Fish tank** (`makeTank`, `paintTank`, `tankStep`): up to 14 of the fish you caught (lake, ice and sea) swim in it, rarest first. E there feeds them.
+- **Hunting book** (`cabBook`, `openBook`): on a stand in the cabin, and in the menu. Tabs: Not caught yet (dark shapes and where they live), Caught, All. It has all animals, bosses, colours and all 333 fish.
 - **Rain** (`startSur('rain')`): animals hear and see less, footprints wash away. A snow storm in snow places.
 - Monkeys, snakes and eagles are only for photos. New bodies are shaped in code from the models we had (`moreBodies`, `reshape`).
 
