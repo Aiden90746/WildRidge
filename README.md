@@ -62,6 +62,9 @@ Chosen before each hunt and in a room (each player picks their own; the leader's
 ## Sea fishing, fishing shop, monster fishing, daily gift
 Own block in `index.html` (`SEA FISHING`), own scene (`seaS`), state `'sea'`, saved in `prof.sea`. Menu buttons: Fishing, Daily gift.
 - **Waters** (`WATERS`, `SEA_FISH`): 20 waters with 15 fish each, 300 kinds, Common to Mythic. Catch 5 kinds to open the next water (`waterLock`); far waters also need a better boat. Drive to a fish spot for better luck. Thumbnails are `assets/sea1-20.jpg`.
+- **Scenery**: `makeLand` (islands `landY`, forests, plants, waterfalls, far mountains `farRing`, `peaks`), `makeFloor` and `plantFloor` (sea floor, coral, water plants; `CLEAR` = depth and murk of each water), see-through water, `seaMirror` (real mirror picture on the water), `cumulus` (clouds).
+- **Fish you can see** (`shoals`): one kind swims at each fish spot, so throw from a distance. A boat too close scares them (`flee`) and the spot moves. A throw into the shoal often gives that kind.
+- **Rod** (`rodPose`): the rod is a spring, the line is a rope of 24 points (`ropeStep`), the left hand turns the reel, and the fish fights at the end of the line (`hookFish`).
 - **Fishing** (`fight`, shared with the lake and the ice): tap when the bar is full, pull when the float goes under, hold to pull, let go when it is red, lean against the fish. Computer: WASD drives, click fishes, Q changes bait. Phone: hold the up arrow to go, swipe the screen to turn, lean and steer, and use the round button (you can also slide the thumb that holds it).
 - **Shop** (`RODS`, `GEAR`, `BAITS`, `BOATS`): shop tab Fishing, game coins only. The gear also works at the lake in a hunt.
 - **Monsters** (`MONS`, `monStep`): 6 monsters, no guns. Steer away, let go in a big wave, tap when it jumps. Later ones attack faster (`hard`). If you lose, the boat is fixed and nothing is lost.
