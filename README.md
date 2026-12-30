@@ -16,7 +16,8 @@ Realistic first-person hunting game in the browser. Eleven guns, six hunts, an e
 | Lure, scent spray | G, T | apple button, spray button |
 | Horse, camera | H, V | horse button, camera button |
 | Flashlight (Big Monster Hunt) | L | flashlight button |
-| Flare gun (Big Monster Hunt) | F | flare button |
+| Flare gun (Big Monster Hunt) | last number key, or F | flare gun next to the guns |
+| GPS bullet (Big Monster Hunt) | G | GPS button |
 | Backpack with map | M, Tab or I | backpack button (lure, meat, spray, horse, camera and Ask Sam are inside) |
 | Pause | P or Esc | menu button |
 
@@ -88,13 +89,14 @@ Own block in `index.html` (`SEA FISHING`), own scene (`seaS`), state `'sea'`, sa
 
 ## Big Monster Hunt
 Menu card "Big Monster Hunt". A long, scary night hunt, alone, planned for 20 minutes or more. Own block in `index.html` (`BIG MONSTER HUNT`), state in `bigH`, own page load with `?big=1` (`BIG`): the map is 2 times wider (`BM`), 4 times the area. The other hunts keep the old map. The small monster hunt after a hunt (`startMonster`) is still there.
-- **It hunts you from the start** (`huntStep`): after 28 seconds it comes, and again about every minute. It keeps hitting until you do more than 5% damage or shoot a flare (`leaveYou`). It is very strong in every mode (`BIG_HP`).
-- **Levels:** `BIG_GUNS`. Easy: assault rifle and sniper with 1.7 times damage, health never ends (`endless`). Medium: shotgun and sniper. Hard: only the sniper.
+- **It hunts you from the start** (`huntStep`): after 28 seconds it comes, as fast as you run. It bites you and runs away (`bit`), or it hides 6 seconds after your first shot (`hurt`). Then it creeps up behind you (`sneak`, listen for twigs). A flare keeps it away the longest (`leaveYou`). Before you have all 5 signs its health stays over 50%. Its health bar is always under the compass. It is very strong in every mode (`BIG_HP`).
+- **Levels:** `BIG_GUNS`. Easy: assault rifle and sniper with 1.7 times damage, health never ends (`endless`). Medium: handgun and sniper. Hard: only the sniper. The flare gun is always the last gun (`slots`).
 - **Way:** 5 signs (`CLUE`, the `?` on the compass) > the monster walks around its home (`!`) > big fight > it runs away (`bigFlee`) > fight > it runs away again > last fight > sunrise. The monster is a surprise, one of 6 (`DAY_BOSS`), never the same two times in a row. After one minute near a sign the `?` moves to the exact place.
-- **Own backpack** (`own()`, `bigH.own`): one loaded gun, 2 flares, 6 cameras, 8 medic kits. Nothing from the normal hunts is used up. Meat comes only from animals you hunt.
-- **Camps and towers** (`putSpots`): 7 small camps and 3 watch towers with a box: bullets, medic kits, flares, 6 bear traps and the 8 pages of Ada's story (`PAGES`). Boxes fill up again after 4 minutes. With no bullets at all there is a box in the cabin.
+- **Own backpack** (`own()`, `bigH.own`): loaded guns, 2 flares, 3 GPS bullets, 6 cameras, 8 medic kits. Nothing from the normal hunts is used up. Meat comes only from animals you hunt.
+- **GPS bullets** (`loadGps`): G or the GPS button puts one in the gun. If it hits, the compass and the map show the monster for 30 seconds.
+- **Camps, houses and towers** (`putSpots`): 12 camps, 8 empty houses you can walk into and 3 watch towers, each with a box. 7 camps and the towers: bullets for all guns, medic kits, flares, 6 bear traps. 5 camps and the houses (`q.one`): bullets for one gun, by chance. 16 story pages by Ada and Otto (`PAGES`). Boxes fill up again after 4 minutes. With no bullets at all there is a box in the cabin.
 - **Watch towers** (`useTower`, `towerWalk`): climb with E. From the top you see camps and the monster on the map. It cannot bite you there, but it shakes the tower; the fourth time you fall.
-- **Flare gun** (`useFlare`, `flareStep`): F or the red button. Lights the land with the `flareL` uniform in `haze()`.
+- **Flare gun** (`holdFlare`, `flareGun`, `flareStep`): the last number key holds it like a gun, F shoots at once. Lights the land with the `flareL` uniform in `haze()`.
 - **Monster traps** (`addSnare`, `snareStep`): rope and sticks under leaves. Go around or break them. Press E 7 times to get free. It makes a new one each time it runs away.
 - **If you lose** you wake up in the cabin (`wakeUp`), two times. The third time the hunt is over.
 - **Flashlight:** the `torch` uniform in `haze()`. With the light off the monster sees you from 15 m, not 28 m.
