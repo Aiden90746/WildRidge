@@ -56,6 +56,14 @@ Chosen before each hunt and in a room (each player picks their own; the leader's
 - **Camp** (`startCamp`, `campDo`): in the backpack, solo hunts only. Cook meat for health or faster running, hear Sam's stories, sleep to go back.
 - **Weekly challenge** (`WEEKS`, `WEEK`): 8 hunts with special rules, a new one each week from the player's clock. The first win each week gives 300 coins and a gun design.
 
+## Sea fishing, fishing shop, monster fishing, daily gift
+Own block in `index.html` (`SEA FISHING`), own scene (`seaS`), state `'sea'`, saved in `prof.sea`. Menu buttons: Fishing, Daily gift.
+- **Waters** (`WATERS`, `SEA_FISH`): 20 waters with 15 fish each, 300 kinds, Common to Mythic. Catch 5 kinds to open the next water (`waterLock`); far waters also need a better boat. Drive to a fish spot for better luck. Thumbnails are `assets/sea1-20.jpg`.
+- **Fishing** (`fight`, shared with the lake and the ice): tap when the bar is full, pull when the float goes under, hold to pull, let go when it is red, lean against the fish. Computer: WASD drives, click fishes, Q changes bait. Phone: hold the up arrow to go, swipe the screen to turn, lean and steer, and use the round button (you can also slide the thumb that holds it).
+- **Shop** (`RODS`, `GEAR`, `BAITS`, `BOATS`): shop tab Fishing, game coins only. The gear also works at the lake in a hunt.
+- **Monsters** (`MONS`, `monStep`): 6 monsters, no guns. Steer away, let go in a big wave, tap when it jumps. Later ones attack faster (`hard`). If you lose, the boat is fixed and nothing is lost.
+- **Daily gift** (`GIFTS`, `WHEEL`): one free gift and one free spin a day. Every prize is good, a missed day loses nothing, and it can never be bought.
+
 ## Bosses, berries, crafting, bear traps
 - Every hunt except the weekly one ends with a boss (`BOSS`, `KIND` with `boss: true`): Golden Valley Iron Tusk (giant boar, Rare, fire trail), Misty Woods Bigfoot (Mythic, falling rocks), First Snow Black Alpha (Epic, jumps through shadows), Deep Jungle Great Tiger (Epic, lightning), Red Canyon Werewolf (Legendary, night falls, its howl heals it until you hit it 4 times), Frozen Lake Ice King (Legendary, ice spikes).
 - They have 3600 to 7000 health (times 0.7 on Easy, 1.3 on Hard, more with friends), one shot takes 9% at most, and they never run away (`Animal.boss`, `Animal.power`). A coloured circle shows where magic will hit (`zone`, `updateZones`); each player checks only their own hits. The bar over the head is `updateBossBar`.
