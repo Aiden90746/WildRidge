@@ -1,5 +1,5 @@
 # Wild Ridge
-Realistic first-person hunting game in the browser. Eleven guns, six hunts and an endless one, a friend, a dog and a horse, animals with their own behaviour. Works on phone and computer.
+Realistic first-person hunting game in the browser. Eleven guns, six hunts, an endless one and a long Big Monster Hunt, a friend, a dog and a horse, animals with their own behaviour. Works on phone and computer.
 
 ## Play
 `python3 server.py 8466` in this folder, then open http://localhost:8466
@@ -15,6 +15,7 @@ Realistic first-person hunting game in the browser. Eleven guns, six hunts and a
 | Dodge (boss fights) | Z | Dodge button (red = now) |
 | Lure, scent spray | G, T | apple button, spray button |
 | Horse, camera | H, V | horse button, camera button |
+| Flashlight (Big Monster Hunt) | L | flashlight button |
 | Backpack with map | M, Tab or I | backpack button (lure, meat, spray, horse, camera and Ask Sam are inside) |
 | Pause | P or Esc | menu button |
 
@@ -75,6 +76,14 @@ Own block in `index.html` (`SEA FISHING`), own scene (`seaS`), state `'sea'`, sa
 
 - Dodge (`dodge`, `updateDodge`): works every time when an attacker is closer than `DODGE` meters, until that attack is over. Too early does not help. 1.3 seconds between dodges.
 - The Werewolf (`were`) and Great Tiger (`storm`) bodies are made in `moreBodies`: fangs, claws, mane and eyes are added there.
+
+## Big Monster Hunt
+Menu card "Big Monster Hunt". A long, scary night hunt, alone, planned for 15 to 25 minutes. Own block in `index.html` (`BIG MONSTER HUNT`), state in `bigH`, own page load with `?big=1` (`BIG`): the map is 2 times wider (`BM`), 4 times the area. The other hunts keep the old map. The small monster hunt after a hunt (`startMonster`) is still there.
+- **Way:** 5 signs (`CLUE`, the `?` on the compass) > the monster walks around its home (`!`), find it with 6 cameras > fight > it runs away (`bigFlee`) > fight > it runs away again > last fight > sunrise. The monster is a surprise, one of 6 (`DAY_BOSS`), never the same two times in a row. After one minute near a sign the `?` moves to the exact place.
+- **If you lose** you wake up in the cabin (`wakeUp`), two times. The third time the hunt is over.
+- **Flashlight:** the `torch` uniform in `haze()`. With the light off the monster sees you from 15 m, not 28 m.
+- **Jump scares** (`scareCross`, `scareBehind`, `scareCam`): about every 85 to 150 seconds, a copy that cannot hurt you. No fast flashing, no blood. The button before the hunt turns them off (`jumpy`).
+- `SIZE / CELL + 1` must be a whole number and `CELL` must have one decimal, or the world turns black.
 
 ## Reasons to come back
 All in `index.html`, saved in the player's browser (`prof`). No server, no real money.
