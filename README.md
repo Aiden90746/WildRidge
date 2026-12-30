@@ -19,9 +19,9 @@ Realistic first-person hunting game in the browser. Eleven guns, six hunts and a
 
 ## Easy, Medium, Hard
 Chosen before each hunt and in a room (each player picks their own; the leader's choice sets how well animals notice you). Numbers are in `MODES`.
-- **Easy:** all animals are on the map, compass and screen. 5 hearts, animals notice you less.
-- **Medium:** friends and dogs mark animals. 4 hearts.
-- **Hard:** no animals on the map, compass or screen. Footprints fade after 45 seconds and a new trail comes later. 3 hearts, double coins from animals. Sam only says the direction.
+- **Easy:** all animals are on the map, compass and screen. Attacks take 0.6x, animals notice you less.
+- **Medium:** friends and dogs mark animals.
+- **Hard:** no animals on the map, compass or screen. Footprints fade after 45 seconds and a new trail comes later. Attacks take 1.5x, double coins from animals. Sam only says the direction.
 
 ## Guns
 - You start with only the **handgun**: 12 rounds, one shot per press, quick reload, you walk faster, double points. Short range.
@@ -36,7 +36,7 @@ Chosen before each hunt and in a room (each player picks their own; the leader's
 - **Sam** talks (`VOX`, `vox`; all lines are in `assets/voices.mp3`, made with vidIQ voices Chris and River). Y asks him what he sees; he says the animal, the meters and the direction (`whereIs`) and marks it on the screen and the map (`markIt`). He walks with you, stops wolves and other hunters, and helps after your first shot. His animals give half points. Advanced > Friend Sam turns him off. Body and moves come from Grumblewood (`tools/hunter.py` paints his clothes).
 
 ## Friends, dogs, backpack, intro
-- **Friends and dogs** (`CREW`, `Mate`, `Hound`): Sam finds animals, Jake finds things, Tom skins, Ben gives hearts, Leo guards; Rex scares attackers, Dash holds an animal, Pip digs up coins. Hire and level up (3 levels) with game coins in the shop or the cabin. Three friends and one extra dog at a time. They stay home in rooms. Voices: `assets/voices2.mp3` (vidIQ).
+- **Friends and dogs** (`CREW`, `Mate`, `Hound`): Sam finds animals, Jake finds things, Tom skins, Ben gives health, Leo guards; Rex scares attackers, Dash holds an animal, Pip digs up coins. Hire and level up (3 levels) with game coins in the shop or the cabin. Three friends and one extra dog at a time. They stay home in rooms. Voices: `assets/voices2.mp3` (vidIQ).
 - **Backpack** (`SACK`, `openSack`, `paintMap`): map plus all items; on phones the item buttons live only here.
 - **Intro** (`INTRO`): six pictures with Sam's voice before the first hunt. Again with Advanced > How to play. Pictures `intro1-6.jpg` and `c-*.jpg` are screenshots from the game.
 
@@ -44,7 +44,7 @@ Chosen before each hunt and in a room (each player picks their own; the leader's
 - **Dog** (`Dog`): follows footprints, points at animals on your list, warns, and learns tricks by level (`TRICKS`, `DOG_XP`). Colour and name are chosen in the cabin. Only you see your own dog.
 - **Horse** (`Horse`, `useHorse`): call, get on, get off. Other players see you ride (flag 32).
 - **Camera** (`useCam`, `snap`): 1 to 3 stars for size and place in the picture. Aim: it zooms and follows the animal by itself, and the frame turns green at 3 stars. The best photo of each animal is kept in this browser only (`ph_...`). **Photo walk** (`calm`) has no guns, no clock, and nothing attacks.
-- **Cabin**: stands in every hunt near the start (`placeCabin`). Go in with E; the clock stops inside. In a room the door stays closed. Inside (`makeHome`): animal heads on the wall (`HEAD_AT`, `makeHead`, `paintHeads`), each with "Highest recorded" weight and height, the rarest colour you got, and medals. Two boards show the biggest and the rarest fish. Furniture prices are in `FURN`.
+- **Cabin**: stands in every hunt near the start (`placeCabin`). The door and window are open: walk in and out, no loading, also in a room. The room (`homeS`) is its own scene drawn at the same place (`homeOn`, `cabWalk`, `cabRay`, `footAt`). You are safe inside, but shots at a boss from there are weak. E opens the menu for furniture, dog and friends. Inside (`makeHome`): animal heads on the wall (`HEAD_AT`, `makeHead`, `paintHeads`), each with "Highest recorded" weight and height, the rarest colour you got, and medals. Two boards show the biggest and the rarest fish. Furniture prices are in `FURN`.
 - **Rain** (`startSur('rain')`): animals hear and see less, footprints wash away. A snow storm in snow places.
 - Monkeys, snakes and eagles are only for photos. New bodies are shaped in code from the models we had (`moreBodies`, `reshape`).
 
@@ -52,14 +52,14 @@ Chosen before each hunt and in a room (each player picks their own; the leader's
 - **Rare colours** (`RARE`, `RARITY`, `rollRare`, `coatOf`): about 18 in 100 animals. Uncommon: Shadow, Patchy, Copper. Rare: Albino, Silver. Epic: Ice blue, Ruby. Legendary: Golden. Mythic: Rainbow, Galaxy. Rarer pays more (1.5 to 10 times). Geese have no rare colours.
 - **Measure** (`startMeasure`, `CM`, `KG`): E at an animal you hit measures it first, then E skins it. Records go in the book and the cabin.
 - **Fishing** (`FISH`, `startFish`, `fishGun`): E at the lake, or on the ice. Wait for the bite, then hold to pull and let go when the line turns red. 33 kinds; each place has its own.
-- **Camp** (`startCamp`, `campDo`): in the backpack, solo hunts only. Cook meat for hearts or faster running, hear Sam's stories, sleep to go back. The hunt clock stops.
+- **Camp** (`startCamp`, `campDo`): in the backpack, solo hunts only. Cook meat for health or faster running, hear Sam's stories, sleep to go back.
 - **Weekly challenge** (`WEEKS`, `WEEK`): 8 hunts with special rules, a new one each week from the player's clock. The first win each week gives 300 coins and a gun design.
 
 ## Bosses, berries, crafting, bear traps
 - Every hunt except the weekly one ends with a boss (`BOSS`, `KIND` with `boss: true`): Golden Valley Iron Tusk (giant boar, Rare, fire trail), Misty Woods Bigfoot (Mythic, falling rocks), First Snow Black Alpha (Epic, jumps through shadows), Deep Jungle Great Tiger (Epic, lightning), Red Canyon Werewolf (Legendary, night falls, its howl heals it until you hit it 4 times), Frozen Lake Ice King (Legendary, ice spikes).
 - They have 3600 to 7000 health (times 0.7 on Easy, 1.3 on Hard, more with friends), one shot takes 9% at most, and they never run away (`Animal.boss`, `Animal.power`). A coloured circle shows where magic will hit (`zone`, `updateZones`); each player checks only their own hits. The bar over the head is `updateBossBar`.
 - E takes the trophy (`trophy`): book page, cabin head, measuring card. In a room everybody gets it.
-- Berries and scrap lie near you (`FINDS`, `updateFinds`). Backpack > Craft (`RECIPES`): medic kit (K, 2 hearts), bear trap (X), four lures that call different animals (`LURES`; golden berries call a rare colour).
+- Berries and scrap lie near you (`FINDS`, `updateFinds`). Backpack > Craft (`RECIPES`): medic kit (K, 50 health), bear trap (X), four lures that call different animals (`LURES`; golden berries call a rare colour).
 - E puts meat on a bear trap. Meat on a trap calls the boss early. A trap holds a boss 6 seconds (shots do 50% more), other animals 14 seconds (`updateTraps`).
 
 ## Reasons to come back
@@ -71,27 +71,31 @@ All in `index.html`, saved in the player's browser (`prof`). No server, no real 
 - **End of a hunt:** what is almost reached (`paintAlmost`) and, in rooms, awards (`paintAwards`).
 
 ## Play together
-Menu > Play together. One player makes a room and gets 4 letters; up to 3 friends type them. Players are Red, Blue, Green and Yellow (no names, no chat). Points, goals, meat, XP and coins are shared. No hearts left means a 12 second rest, then you come back next to a friend. Sam stays home.
+Menu > Play together. One player makes a room and gets 4 letters; up to 3 friends type them. Players are Red, Blue, Green and Yellow (no names, no chat). Points, goals, meat, XP and coins are shared. No health left means a 12 second rest, then you come back next to a friend. Sam stays home.
 - The leader's game runs the animals and sends them about 8 times a second; the others send their place, hits and bites (`PLAY TOGETHER` in `index.html`). If the leader leaves, the hunt ends.
 - `server.py` only passes messages on. Online it runs in its own small container `wildridge-api` (`server-compose.yml`); Dad approved it 2026-12-26.
 - Raise `NET_V` when the messages change, so old and new versions do not mix.
 
 ## Hunts
-1. **Golden Valley:** 4 deer with antlers, 5 boars, 3 foxes, 5 geese, Iron Tusk (16 minutes).
-2. **Misty Woods:** 2 deer, 4 boars, 2 bears, 9 wolves in packs, Bigfoot (16 minutes).
-3. **First Snow:** 3 deer, 4 geese, 1 bear, 8 wolves, and the Black Alpha (16 minutes).
+1. **Golden Valley:** 4 deer with antlers, 5 boars, 3 foxes, 5 geese, Iron Tusk.
+2. **Misty Woods:** 2 deer, 4 boars, 2 bears, 9 wolves in packs, Bigfoot.
+3. **First Snow:** 3 deer, 4 geese, 1 bear, 8 wolves, and the Black Alpha.
 
-- **Deep Jungle** (always open): 4 spotted deer, 3 buffalo, 2 crocodiles, 4 black panthers, and the Great Tiger (13 minutes). Parrots fly over; they are not a target.
-- **Red Canyon** (always open): 5 mountain goats, 4 hares, 5 wolves, the Werewolf (17 minutes).
-- **Frozen Lake** (always open): 2 polar bears, 2 moose, 3 deer, 2 foxes, the Ice King (17 minutes).
+- **Deep Jungle** (always open): 4 spotted deer, 3 buffalo, 2 crocodiles, 4 black panthers, and the Great Tiger. Parrots fly over; they are not a target.
+- **Red Canyon** (always open): 5 mountain goats, 4 hares, 5 wolves, the Werewolf.
+- **Frozen Lake** (always open): 2 polar bears, 2 moose, 3 deer, 2 foxes, the Ice King.
 4. **Endless Wild:** open from the start, no clock, never ends. Every day has new weather (sunrise, fog, sunset, snow, full moon, jungle, desert, ice) and a bigger list. Wolves and boars get 2% faster a day (stops at 25%), a boss (`DAY_BOSS`, all six in turn) comes every 5th day, and a finished day gives one heart back. Stars for reaching day 3, 6 and 10. Change it with `DAY_KINDS`, `DAY_COUNT` and `DAY_FASTER`.
 
-In every hunt except Endless Wild, a finished goal gives one heart back.
+No hunt has a time limit. Health is 0 to 100 (`BITES`, `BOSS_BITE`, `heal`); it comes back slowly after 8 safe seconds.
 
-Finish a hunt to open the next. Mother deer (no antlers) cost 100 points. Head and heart shots, distance and spare time give more. Animals hear running and shots; crouch to sneak. Deer run, foxes zigzag, boars charge, wolves circle and lunge, bears stand up before they charge (sometimes it is a bluff), a buffalo herd charges together, crocodiles float in the lake and rush out when you are close to the edge, panthers sneak low, geese fly in a V. Kid friendly: no blood, animals just lie down.
+**Monster Hunt** (`planMonster`, `startMonster`, `hideStep`): after every solo hunt the end screen asks "Would you like to continue?". A boss hides in a dark map. You get 6 cameras: J puts one down, N shows the pictures (both also in the backpack), E takes one back. It runs away at 66% and 33% health.
+
+In every hunt except Endless Wild, a finished goal gives 20 health back.
+
+Finish a hunt to open the next. Mother deer (no antlers) cost 100 points. Head and heart shots, distance and health left give more. Animals hear running and shots; crouch to sneak. Deer run, foxes zigzag, boars charge, wolves circle and lunge, bears stand up before they charge (sometimes it is a bluff), a buffalo herd charges together, crocodiles float in the lake and rush out when you are close to the edge, panthers sneak low, geese fly in a V. Kid friendly: no blood, animals just lie down.
 
 ## Change things
-Look for `TWEAK ME` near the top of the script in `index.html`: walking speed, hearts, aim help, how well animals hear, amount of grass, every gun and every hunt. Looks of the places: `LOOKS`. Animals: `KIND`.
+Look for `TWEAK ME` near the top of the script in `index.html`: walking speed, health, aim help, how well animals hear, amount of grass, every gun and every hunt. Looks of the places: `LOOKS`. Animals: `KIND`.
 
 ## How it is made
 - One `index.html` with three.js (from jsDelivr, needs internet). No build step.
