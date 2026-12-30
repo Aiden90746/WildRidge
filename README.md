@@ -54,7 +54,7 @@ Chosen before each hunt and in a room (each player picks their own; the leader's
 ## Rare colours, measuring, fishing, camp, weekly challenge
 - **Rare colours** (`RARE`, `RARITY`, `rollRare`, `coatOf`): about 18 in 100 animals. Uncommon: Shadow, Patchy, Copper. Rare: Albino, Silver. Epic: Ice blue, Ruby. Legendary: Golden. Mythic: Rainbow, Galaxy. Rarer pays more (1.5 to 10 times). Geese have no rare colours.
 - **Measure** (`startMeasure`, `CM`, `KG`): E at an animal you hit measures it first, then E skins it. Records go in the book and the cabin.
-- **Fishing** (`FISH`, `startFish`, `fishGun`): E at the lake, or on the ice. Wait for the bite, then hold to pull and let go when the line turns red. 33 kinds; each place has its own.
+- **Fishing** (`FISH`, `startFish`, `fishGun`): E at the lake, or on the ice. Wait for the bite, then hold to pull and let go when the line turns red. A loose line for 5 seconds loses the fish (`gone`). 33 kinds; each place has its own.
 - **Camp** (`startCamp`, `campDo`): in the backpack, solo hunts only. Cook meat for health or faster running, hear Sam's stories, sleep to go back.
 - **Weekly challenge** (`WEEKS`, `WEEK`): 8 hunts with special rules, a new one each week from the player's clock. The first win each week gives 300 coins and a gun design.
 
