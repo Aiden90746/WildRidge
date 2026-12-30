@@ -22,7 +22,7 @@ Realistic first-person hunting game in the browser. Eleven guns, six hunts and a
 Chosen before each hunt and in a room (each player picks their own; the leader's choice sets how well animals notice you). Numbers are in `MODES`.
 - **Easy:** all animals are on the map, compass and screen. Attacks take 0.6x, animals notice you less.
 - **Medium:** friends and dogs mark animals.
-- **Hard:** no animals on the map, compass or screen. Footprints fade after 45 seconds and a new trail comes later. Attacks take 1.5x, double coins from animals. Sam only says the direction.
+- **Hard:** no footprints, no dogs, and no animals on the map, compass or screen. You find them with your eyes and ears. Attacks take 1.5x, double coins from animals. Sam only says the direction.
 
 ## Guns
 - You start with only the **handgun**: 12 rounds, one shot per press, quick reload, you walk faster, double points. Short range.
@@ -31,7 +31,7 @@ Chosen before each hunt and in a room (each player picks their own; the leader's
 ## Collect, track, lure
 - Walk to an animal you hit (gold bag, gold square on the top bar) and **skin it** (E, `startSkin`): the hide rolls off in 3.4 seconds, no blood. You get meat, XP and coins. Geese and hares are picked up at once, and the dog can fetch them. Sell meat in the shop. The red line on the top bar is where you look.
 - Skinning also gives meat to put down (B, `useMeat`). Wolves, panthers, bears and foxes come to it (`meatCalls`).
-- Only one animal at a time has footprints (`quarry`, `layTrails`): the nearest one on your list. When it is down, the next one gets a trail. They stay 15 minutes (not on Hard). They are big, dark and drawn through the grass. Walk near fresh ones and they glow orange; the orange arrow on the top bar shows the way (`layTrail`, `track`).
+- Only one animal at a time has footprints (`quarry`, `layTrails`): the nearest one on your list. When it is down, the next one gets a trail. They stay 15 minutes. None on Hard. They are big, dark and drawn through the grass. Walk near fresh ones and they glow orange; the orange arrow on the top bar shows the way (`layTrail`, `track`).
 - Wind: animals smell you better when the wind blows from you to them (`smell`). Scent spray hides you for 60 seconds. A lure (apples) brings plant eaters near for 90 seconds.
 - The top bar shows N, E, S, W, Sam, your dogs (paw), the cabin, and only the animals you know about: you see them, follow them, or Sam told you (`known`).
 - **Sam** talks (`VOX`, `vox`; all lines are in `assets/voices.mp3`, made with vidIQ voices Chris and River). Y asks him what he sees; he says the animal, the meters and the direction (`whereIs`) and marks it on the screen and the map (`markIt`). He walks with you, stops wolves and other hunters, and helps after your first shot. His animals give half points. Advanced > Friend Sam turns him off. Body and moves come from Grumblewood (`tools/hunter.py` paints his clothes).
