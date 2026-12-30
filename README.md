@@ -12,6 +12,7 @@ Realistic first-person hunting game in the browser. Eleven guns, six hunts and a
 | Aim, scope | right button, or E | target button |
 | Change gun | 1 2 3, Q or wheel | tap a gun |
 | Reload, crouch | R, C | round arrow, down arrows |
+| Dodge (boss fights) | Z | Dodge button (red = now) |
 | Lure, scent spray | G, T | apple button, spray button |
 | Horse, camera | H, V | horse button, camera button |
 | Backpack with map | M, Tab or I | backpack button (lure, meat, spray, horse, camera and Ask Sam are inside) |
@@ -61,6 +62,9 @@ Chosen before each hunt and in a room (each player picks their own; the leader's
 - E takes the trophy (`trophy`): book page, cabin head, measuring card. In a room everybody gets it.
 - Berries and scrap lie near you (`FINDS`, `updateFinds`). Backpack > Craft (`RECIPES`): medic kit (K, 50 health), bear trap (X), four lures that call different animals (`LURES`; golden berries call a rare colour).
 - E puts meat on a bear trap. Meat on a trap calls the boss early. A trap holds a boss 6 seconds (shots do 50% more), other animals 14 seconds (`updateTraps`).
+
+- Dodge (`dodge`, `updateDodge`): works every time when an attacker is closer than `DODGE` meters, until that attack is over. Too early does not help. 1.3 seconds between dodges.
+- The Werewolf (`were`) and Great Tiger (`storm`) bodies are made in `moreBodies`: fangs, claws, mane and eyes are added there.
 
 ## Reasons to come back
 All in `index.html`, saved in the player's browser (`prof`). No server, no real money.
