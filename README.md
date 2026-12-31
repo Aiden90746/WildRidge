@@ -42,7 +42,7 @@ Chosen before each hunt and in a room (each player picks their own; the leader's
 ## Friends, dogs, backpack, intro
 - **Friends and dogs** (`CREW`, `Mate`, `Hound`): Sam finds animals, Jake finds things, Tom skins, Ben gives health, Leo guards; Rex scares attackers, Dash holds an animal, Pip digs up coins. Hire and level up (3 levels) with game coins in the shop or the cabin. Three friends and one extra dog at a time. They stay home in rooms. Voices: `assets/voices2.mp3` (vidIQ).
 - **Backpack** (`SACK`, `openSack`, `paintMap`): map plus all items; on phones the item buttons live only here.
-- **Intro** (`INTRO`): six pictures with Sam's voice before the first hunt. Again with Advanced > How to play. Pictures `intro1-6.jpg` and `c-*.jpg` are screenshots from the game.
+- **How to play** (`GUIDE`, `openIntro`, `first`): a picture tutorial for each of the 7 games. It opens by itself the first time you enter that game, and again with How to play (`openHow`). Only the first one (hunting) has Sam's voice. Pictures `intro1-6.jpg`, `how-*.jpg` and `c-*.jpg` are screenshots from the game.
 
 ## Dog, horse, camera, cabin, rain
 - **Dog** (`Dog`): follows footprints, points at animals on your list, warns, and learns tricks by level (`TRICKS`, `DOG_XP`). Colour and name are chosen in the cabin. Only you see your own dog.
