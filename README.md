@@ -147,6 +147,7 @@ Look for `TWEAK ME` near the top of the script in `index.html`: walking speed, h
 ## How it is made
 - One `index.html` with three.js (from jsDelivr, needs internet). No build step.
 - `assets/`: photo textures, plant cut-outs and animals. Made with AI picture and 3D tools on free promo credit; `sand.jpg` and `planks.jpg` are free CC0 photos from Poly Haven; guns, hands, the horse (`tools/bake-horse.html`) and the cabin are built by code; all sounds except the voices are made by code.
+- `tools/monsters.py` (with `monsters-bake.py`) makes Bigfoot and the Werewolf in Blender: the body is built from round shapes, then baked to a light model with its own colour and bump picture (`foot.*`, `were.*`). They stand up (`M.man`), so legs, arms, fall, hit places and hair have their own small rule in `Animal`. Run: `Blender -b --factory-startup -P tools/monsters.py -- foot`. Then draw the icons again with `T.portraits()`.
 - `tools/bake-animals.py` turns `tools/animal-src/*.glb` into animals with a moving skeleton. `tools/cut-out.py` removes the pink background from plant photos. `tools/tile.sh` makes a photo repeat without edges.
 - Speed: light and shadow are painted once per hunt; sharpness goes up and down by itself to stay near 60 fps. Advanced > Graphics can fix it.
 - Fur: close animals get real hair, drawn as thin layers (`furMat`, `shareHair`). The layers are a shared budget, so a whole wolf pack stays fast. Hair length per body part is set in `readModel`.
