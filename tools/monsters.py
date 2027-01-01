@@ -61,11 +61,11 @@ def were():
     for x in (.005, .0145): S += curve([(x, Y - .020, Z + .277), (x, Y - .040, Z + .276)], [.0048, .002], .002, 3)
     return J, S, dict(eye=(.0410, Y + .0365, Z + .0835, .0110), head=(0, Y, Z + .08), R=dict(body=.26, neck=.16, head=.17, tail=.09, arm=[.12, .09, .06, .05], leg=[.15, .10, .07, .07]))
 
-def build(S):   # all shapes melt together in a grid (only one side, the other is a mirror), then a skin is put around it
-    h0 = H * .46; lo = np.array([-2 * h0, -1.03, -.50]); hi = np.array([.64, 1.05, .56]); fine = [(-1, .155), (.655, 2), (.03, .50)]; ax = []
+def build(S, fine=((-1, .155), (.655, 2), (.03, .50)), hf=.46):   # all shapes melt together in a grid (only one side, the other is a mirror), then a skin is put around it
+    h0 = H * hf; lo = np.array([-2 * h0, -1.03, -.50]); hi = np.array([.64, 1.05 if hf == .46 else 1.14, .56]); ax = []
     for i in range(3):
         a = [lo[i]]
-        while a[-1] < hi[i]: a.append(a[-1] + (H * .46 if fine[i][0] < a[-1] < fine[i][1] else H))
+        while a[-1] < hi[i]: a.append(a[-1] + (h0 if fine[i][0] < a[-1] < fine[i][1] else H))
         ax.append(np.array(a))
     n = np.array([len(a) for a in ax]); D = np.full(n, 1., np.float32); P = np.zeros(n, np.int8)
     for kd, q, k, part in S:
@@ -141,6 +141,7 @@ def skin_to_bones(V, J, R):
         W[:, bi] = w
     return W, jt
 
+PEOPLE = False
 for name in [a for a in ARG if a in ('foot', 'were')]:
     bpy.ops.wm.read_factory_settings(use_empty=True); J, S, info = (foot if name == 'foot' else were)(); V, F, part = build(S); high = mesh('high', V, F); me = high.data
     for _ in range(2):   # smooth away the grid
