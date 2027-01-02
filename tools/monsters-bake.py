@@ -1,6 +1,11 @@
 # second half of monsters.py: the light mesh, its map, and the pictures
 from mathutils.kdtree import KDTree
-low = high.copy(); low.data = high.data.copy(); low.name = 'low'; bpy.context.collection.objects.link(low); bpy.context.view_layer.objects.active = low; md = low.modifiers.new('d', 'DECIMATE'); md.ratio = (9500 if PEOPLE else 17500) / (len(F) * 2); md.use_symmetry = False; bpy.ops.object.select_all(action='DESELECT'); low.select_set(True); bpy.ops.object.modifier_apply(modifier='d')
+low = high.copy(); low.data = high.data.copy(); low.name = 'low'; bpy.context.collection.objects.link(low); bpy.context.view_layer.objects.active = low; md = low.modifiers.new('d', 'DECIMATE'); md.ratio = ((10500 if name in FRIEND else 9500) if PEOPLE else 17500) / (len(F) * 2); md.use_symmetry = False
+if PEOPLE and name in FRIEND:   # hands and face keep more corners
+    vg = low.vertex_groups.new(name='g'); fine = (V[:, 1] < .03) & (V[:, 1] > -.25) & (abs(V[:, 0]) > J['wr'][0] - .03) | (V[:, 1] > .76) & (V[:, 2] > .03)
+    for q, v in ((fine, .12), (~fine, 1.)): vg.add(np.nonzero(q)[0].tolist(), v, 'REPLACE')
+    md.vertex_group = 'g'; md.vertex_group_factor = 1.
+bpy.ops.object.select_all(action='DESELECT'); low.select_set(True); bpy.ops.object.modifier_apply(modifier='d')
 md = low.modifiers.new('t', 'TRIANGULATE'); bpy.ops.object.modifier_apply(modifier='t'); lm = low.data; lm.shade_smooth(); hd = np.array(info['head']); cen = np.array([p.center[:] for p in lm.polygons]); face = (cen[:, 1] > .68) & (cen[:, 2] > .02) & (abs(cen[:, 0]) < .16)
 # the face gets more room in the picture
 lm.uv_layers.new(name='UV'); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_mode(type='FACE')
@@ -20,7 +25,7 @@ def bake(kind, size, spp, src):
 CS = 1024 if PEOPLE else 2048; Cb = bake('EMIT', CS, 4 if PEOPLE else 1, em)[..., :3]; Ab = bake('AO', 1024, 20, df)[..., :1]; Ab = Ab if PEOPLE else np.repeat(np.repeat(Ab, 2, 0), 2, 1); Nb = bake('NORMAL', 1024, 2, df)
 def save(a, path, q): n = a.shape[0]; im = bpy.data.images.new('o', n, n); im.pixels.foreach_set(np.concatenate([a, np.ones((n, n, 1))], 2).astype(np.float32).ravel()); im.filepath_raw = path; im.file_format = 'JPEG'; sc.render.image_settings.quality = q; im.save(quality=q)
 c = np.clip(Cb * (.32 + .68 * np.clip(Ab, 0, 1)) * 1.1, 0, 1); save(np.where(c < .0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - .055), f'{OUT}/{name}.jpg', 86); save(np.clip(Nb[..., :3], 0, 1), f'{OUT}/{name}-n.jpg', 88)
-if PEOPLE: ca.attribute_name = 'Mask'; save(np.clip(bake('EMIT', 1024, 4, em)[..., :3], 0, 1), f'{OUT}/{name}-m.jpg', 84)
+if PEOPLE: ca.attribute_name = 'Mask'; save(np.clip(bake('EMIT', 512 if name in FRIEND else 1024, 4, em)[..., :3], 0, 1), f'{OUT}/{name}-m.jpg', 84)
 # points: one for each corner with its own place in the picture
 lm.uv_layers[0].data.foreach_get('uv', uv_ := np.zeros(len(lm.loops) * 2, np.float32)); uv_ = uv_.reshape(-1, 2); uv_[:, 1] = 1 - uv_[:, 1]; vi = T3.ravel(); key = {}; I = []; src = []; UV = []
 for c_, v in enumerate(vi): k = (int(v), round(float(uv_[c_, 0]), 5), round(float(uv_[c_, 1]), 5)); I.append(key.setdefault(k, len(key))); (src.append(int(v)), UV.append(uv_[c_])) if len(key) > len(src) else None

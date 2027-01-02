@@ -13,7 +13,7 @@ A realistic hunting and fishing game in the browser, for phone and computer.
 ## Newest work, all online
 - Big Monster Hunt: 20+ minutes, alone or together, jump scares that can be turned off.
 - Fishing: 20 waters, towns and cities, people to talk to, ice bucket and ship tank, 360 degree fish battles, three small games on land.
-- Made in Blender: Bigfoot, the Werewolf (`tools/monsters.py`) and the town people (`tools/people.py`).
+- Made in Blender: Bigfoot, the Werewolf (`tools/monsters.py`), the town people and the hunting friends (`tools/people.py`), the scenery of the fishing waters (`tools/scenery.py`).
 - Smoother: no stop at the start of a hunt or a battle.
 - Picture tutorials for all games.
 
@@ -28,11 +28,11 @@ A realistic hunting and fishing game in the browser, for phone and computer.
 - Start: `python3 server.py 8466` in the folder, then open http://localhost:8466
 - On localhost there are test helpers: `window.T` (game) and `window.S` (sea and towns). `T.stepq(1, 1/60)` plus `T.draw()` make one step and one picture.
 - There is no node on this Mac. Loading the page is the check for mistakes. Names at the top level of `index.html` clash easily, so search before you add one.
-- Blender is not in this folder. It is in the Coach app's `tools/` folder (see `3-coach-gym.md`).
+- Blender is not in this folder. It is `~/Games/Coach/tools/Blender.app/Contents/MacOS/Blender`.
 - Aiden wants: realistic, sharp (no blur), beautiful places, smooth on a phone. Short and easy English.
 
 ## Open points
 - 5 players in a fishing room: needs Dad's yes, then change `SEA_MAX` in `index.html`.
 - Not tested on a real phone: the new monsters, the new people and the smoothness.
 - Not tested with two real devices: Bigfoot and the Werewolf in a room, the new people in a fishing room.
-- Sam and the other friends in the hunts still have their old body. `tools/people.py` could make new ones.
+- Not tested on a real phone or with two real devices: the new bodies of Sam, Jake, Tom, Ben and Leo.

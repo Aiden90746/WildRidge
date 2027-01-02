@@ -7,9 +7,7 @@ A Mac app with a 3D anime coach named Vita. She shows gym exercises, explains th
 It is **not** in the Game Center, **not** online and **not** in git.
 
 ## Where it is
-`/Users/admin/Library/Application Support/Claude/scratch-workspaces/08733225-0eab-4347-8316-baeb4624d1de/e9a6ba92-c978-417f-9d0d-37bdd98f42de/scratch-2026-12-31-ff8457`
-
-**Important:** this is a work folder of one chat. Copy it to a safe place, such as `~/Games/Coach`, before that chat is deleted.
+`~/Games/Coach` (moved here from the work folder of a chat). Blender is `~/Games/Coach/tools/Blender.app/Contents/MacOS/Blender`.
 
 | Part | What | Size |
 |---|---|---|

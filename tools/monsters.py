@@ -76,7 +76,7 @@ def build(S, fine=((-1, .155), (.655, 2), (.03, .50)), hf=.46):   # all shapes m
         if kd == 'c':
             d = b - a; l = d @ d + 1e-12; t = np.clip(((X - a[0]) * d[0] + (Yy - a[1]) * d[1] + (Zz - a[2]) * d[2]) / l, 0, 1); v = np.sqrt((X - a[0] - d[0] * t) ** 2 + (Yy - a[1] - d[1] * t) ** 2 + (Zz - a[2] - d[2] * t) ** 2) - (ra + (rb - ra) * t)
         else:
-            M = rot(*q[2:]).T; u = [(X - c[0]) * M[i, 0] + (Yy - c[1]) * M[i, 1] + (Zz - c[2]) * M[i, 2] for i in range(3)]; k0 = np.sqrt(sum((u[i] / r[i]) ** 2 for i in range(3))); k1 = np.sqrt(sum((u[i] / r[i] ** 2) ** 2 for i in range(3))) + 1e-9; v = k0 * (k0 - 1) / k1
+            M = rot(*q[2:]).T; u = [(X - c[0]) * M[i, 0] + (Yy - c[1]) * M[i, 1] + (Zz - c[2]) * M[i, 2] for i in range(3)]; k0 = np.sqrt(sum((u[i] / r[i]) ** 2 for i in range(3))); k1 = np.sqrt(sum((u[i] / r[i] ** 2) ** 2 for i in range(3))) + 1e-9; v = k0 * (k0 - 1) / k1; v = np.maximum(v, -u[1]) if kd == 'd' else v
         v = v.astype(np.float32); o = D[s]
         if neg: h = np.clip(.5 - .5 * (o + v) / k, 0, 1); m = o * (1 - h) - v * h + k * h * (1 - h); w = h > .5
         else: h = np.clip(.5 + .5 * (o - v) / k, 0, 1); m = o * (1 - h) + v * h - k * h * (1 - h); w = h > .5
